@@ -327,6 +327,10 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .srch-msg{grid-column:1/-1;text-align:center;padding:24px 8px;line-height:1.9}
 .ep-pill{position:absolute;left:8px;bottom:8px;z-index:3;padding:3px 11px;border-radius:999px;background:var(--gold);color:#111;font-size:12px;font-weight:700}
 @media (min-width:900px){.srch{padding:18px 8%}}
+
+.srch-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:52vh;text-align:center;color:#3a4566}
+.srch-empty h3{margin:14px 0 0;font-size:24px;font-weight:700;color:#fff}
+.srch-empty p{margin:0;font-size:17px;color:#7d86a3}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -576,7 +580,7 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 <section id="srch" class="srch" aria-label="نتائج البحث" aria-hidden="true">
   <div class="srch-bar">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
-    <input id="q2" type="search" enterkeyhint="search" autocomplete="off" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="srchRun()">
+    <input id="q2" type="search" enterkeyhint="search" autocomplete="off" aria-label="بحث" placeholder="ابحث عن فيلم، مسلسل ..." oninput="srchRun()">
     <button type="button" class="srch-x" aria-label="إغلاق البحث" onclick="srchClose()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="srchTabs" class="srch-tabs">
@@ -610,25 +614,24 @@ body.drawer-open .drawer{transform:none;visibility:visible}
     var T=norm(q).split(" ").filter(Boolean);
     var words=T.filter(function(t){return !/^\d+$/.test(t)&&!STOP[t]}), nums=T.filter(function(t){return /^\d+$/.test(t)});
     if(!words.length&&!nums.length)return null;
-    var items=[], eps=[];
+    var withEps=words.join("").length>=2, items=[], eps=[];
     allItems.forEach(function(x){
-      var hay=norm(x.name), desc=norm(x.desc), hit=false;
+      var full=norm(x.name), nw=full.split(" ");
       if(words.length){
-        var inName=words.every(function(w){return hay.indexOf(w)>=0});
-        hit=inName||words.every(function(w){return hay.indexOf(w)>=0||desc.indexOf(w)>=0});
-        if(!hit)return;
-        items.push({x:x,s:inName?0:1});
-        if(inName&&isSeries(x.type)){
+        var ok=words.every(function(w){return nw.some(function(n){return n.indexOf(w)===0||n.replace(/^ال/,"").indexOf(w)===0})});
+        if(!ok)return;
+        items.push({x:x,s:(full.indexOf(words.join(" "))===0||full.replace(/^ال/,"").indexOf(words.join(" "))===0)?0:1});
+        if(withEps&&isSeries(x.type)){
           allEps(x).forEach(function(ep){ if(!nums.length||nums.some(function(n){return Number(n)===ep.n}))eps.push({x:x,ep:ep}) });
         }
-      } else if(nums.every(function(n){return hay.indexOf(n)>=0||String(x.year)===n})){ items.push({x:x,s:0}); }
+      } else if(nums.every(function(n){return full.indexOf(n)>=0||String(x.year)===n})){ items.push({x:x,s:0}); }
     });
-    items.sort(function(a,b){return a.s-b.s});
+    items.sort(function(p,q){return p.s-q.s});
     return {items:items.map(function(r){return r.x}), eps:eps};
   }
   function render(){
     var q=document.getElementById("q2").value, g=document.getElementById("srchGrid"), r=compute(q);
-    if(!r){g.innerHTML='<p class="muted srch-msg">اكتب اسم فيلم أو مسلسل، ولو كتبت رقم (مثلاً: اسم المسلسل 5) هتظهرلك الحلقة دي.</p>';return}
+    if(!r){g.innerHTML='<div class="srch-empty"><svg viewBox="0 0 24 24" width="76" height="76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><h3>ابحث في سيما سيما</h3><p>اكتب اسم الفيلم أو المسلسل</p></div>';return}
     var items=r.items, eps=r.eps, html="";
     if(ftab==="movies")items=items.filter(function(x){return !isSeries(x.type)});
     if(ftab==="series")items=items.filter(function(x){return isSeries(x.type)});
@@ -652,6 +655,8 @@ body.drawer-open .drawer{transform:none;visibility:visible}
     document.getElementById("q2").value="";var q=document.getElementById("q");if(q)q.value="";
   };
   window.search=function(){var q=document.getElementById("q");srchOpen(q?q.value:"")};
+  var qd=document.getElementById("q");
+  if(qd)qd.addEventListener("focus",function(){if(!document.getElementById("srch").classList.contains("open"))srchOpen(qd.value)});
   document.getElementById("srchGrid").addEventListener("click",function(e){if(e.target.closest("a"))setTimeout(srchClose,0)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("srch").classList.contains("open"))srchClose()});
 })();
