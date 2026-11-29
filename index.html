@@ -311,6 +311,22 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .dr-opts{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 16px}
 .dr-chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dfe3eb;font-size:14px;font-weight:600;cursor:pointer}
 .dr-chip.on{background:var(--gold);border-color:var(--gold);color:#111}
+
+/* ===== صفحة البحث (المسلسل + حلقاته) ===== */
+.srch{position:fixed;left:0;right:0;bottom:0;top:0;z-index:46;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 40px;display:none}
+.srch.open{display:block}
+.srch-bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 14px;border:2px solid var(--gold);border-radius:18px;background:var(--card);color:var(--gold)}
+.srch-bar input{flex:1 1 0;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font-size:17px;font-family:inherit}
+.srch-bar input::placeholder{color:var(--muted)}
+.srch-x{width:38px;height:38px;flex:0 0 auto;border:0;border-radius:10px;background:var(--card2);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.srch-x:hover{color:var(--gold)}
+.srch-tabs{display:flex;gap:8px;overflow-x:auto;margin:14px 0 18px;padding-bottom:2px;scrollbar-width:none}
+.srch-tabs::-webkit-scrollbar{display:none}
+.srch-tab{flex:0 0 auto;padding:11px 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:#dfe3eb;font-size:16px;font-weight:600;cursor:pointer}
+.srch-tab.on{background:var(--gold);border-color:var(--gold);color:#111}
+.srch-msg{grid-column:1/-1;text-align:center;padding:24px 8px;line-height:1.9}
+.ep-pill{position:absolute;left:8px;bottom:8px;z-index:3;padding:3px 11px;border-radius:999px;background:var(--gold);color:#111;font-size:12px;font-weight:700}
+@media (min-width:900px){.srch{padding:18px 8%}}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -555,6 +571,89 @@ body.drawer-open .drawer{transform:none;visibility:visible}
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
   var q=document.getElementById("q"); if(q)q.addEventListener("keydown",function(e){if(e.key==="Enter")closeDrawer()});
   try{var p=sessionStorage.getItem("cimaDr"); if(p){sessionStorage.removeItem("cimaDr"); setTimeout(function(){apply(p)},60)}}catch(e){}
+})();
+</script>
+<section id="srch" class="srch" aria-label="نتائج البحث" aria-hidden="true">
+  <div class="srch-bar">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
+    <input id="q2" type="search" enterkeyhint="search" autocomplete="off" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="srchRun()">
+    <button type="button" class="srch-x" aria-label="إغلاق البحث" onclick="srchClose()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="srchTabs" class="srch-tabs">
+    <button type="button" class="srch-tab on" data-f="all" onclick="srchTab('all')">الكل</button>
+    <button type="button" class="srch-tab" data-f="movies" onclick="srchTab('movies')">أفلام</button>
+    <button type="button" class="srch-tab" data-f="series" onclick="srchTab('series')">مسلسلات</button>
+    <button type="button" class="srch-tab" data-f="eps" onclick="srchTab('eps')">الحلقات</button>
+  </div>
+  <div id="srchGrid" class="grid srch-grid"></div>
+</section>
+<script>
+(function(){
+  var ftab="all", timer=0;
+  var STOP={"حلقه":1,"الحلقه":1,"مسلسل":1,"مسلسلات":1,"فيلم":1,"افلام":1,"مشاهده":1,"اون":1,"لاين":1,"مترجم":1};
+  function norm(t){return String(t||"").toLowerCase().replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0600-\u06FFa-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
+  function epNum(e,i){var m=String((e&&e.title)||"").match(/\d+/);return m?Number(m[0]):i+1}
+  function allEps(x){
+    var out=[];
+    if(x.seasonsEnabled&&x.seasons.length){
+      x.seasons.forEach(function(sn,si){(sn.episodes||[]).forEach(function(e,i){out.push({e:e,n:epNum(e,i),sn:x.seasons.length>1?(sn.name||("الموسم "+(si+1))):"",href:prettyPath(x)+"/season/"+(si+1)+"/episode/"+(i+1)})})});
+    } else {
+      (x.episodes||[]).forEach(function(e,i){out.push({e:e,n:epNum(e,i),sn:"",href:prettyPath(x)+"/episode/"+(i+1)})});
+    }
+    return out;
+  }
+  function epCard(x,ep){
+    var img=safe(ep.e.img||x.img||PLACEHOLDER);
+    return '<div class="card ep-res"><a class="card-link" href="'+safe(ep.href)+'"><div class="poster"><img src="'+img+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER"><span class="ep-pill">حلقة · '+safe(x.year||"")+'</span></div><div class="body"><h3>مشاهدة مسلسل '+safe(x.name)+' حلقة '+ep.n+'</h3>'+(ep.sn?'<div class="meta">'+safe(ep.sn)+'</div>':"")+'</div></a></div>';
+  }
+  function compute(q){
+    var T=norm(q).split(" ").filter(Boolean);
+    var words=T.filter(function(t){return !/^\d+$/.test(t)&&!STOP[t]}), nums=T.filter(function(t){return /^\d+$/.test(t)});
+    if(!words.length&&!nums.length)return null;
+    var items=[], eps=[];
+    allItems.forEach(function(x){
+      var hay=norm(x.name), desc=norm(x.desc), hit=false;
+      if(words.length){
+        var inName=words.every(function(w){return hay.indexOf(w)>=0});
+        hit=inName||words.every(function(w){return hay.indexOf(w)>=0||desc.indexOf(w)>=0});
+        if(!hit)return;
+        items.push({x:x,s:inName?0:1});
+        if(inName&&isSeries(x.type)){
+          allEps(x).forEach(function(ep){ if(!nums.length||nums.some(function(n){return Number(n)===ep.n}))eps.push({x:x,ep:ep}) });
+        }
+      } else if(nums.every(function(n){return hay.indexOf(n)>=0||String(x.year)===n})){ items.push({x:x,s:0}); }
+    });
+    items.sort(function(a,b){return a.s-b.s});
+    return {items:items.map(function(r){return r.x}), eps:eps};
+  }
+  function render(){
+    var q=document.getElementById("q2").value, g=document.getElementById("srchGrid"), r=compute(q);
+    if(!r){g.innerHTML='<p class="muted srch-msg">اكتب اسم فيلم أو مسلسل، ولو كتبت رقم (مثلاً: اسم المسلسل 5) هتظهرلك الحلقة دي.</p>';return}
+    var items=r.items, eps=r.eps, html="";
+    if(ftab==="movies")items=items.filter(function(x){return !isSeries(x.type)});
+    if(ftab==="series")items=items.filter(function(x){return isSeries(x.type)});
+    if(ftab==="eps")items=[];
+    if(ftab==="movies"||ftab==="series")eps=[];
+    html+=items.slice(0,24).map(card).join("");
+    html+=eps.slice(0,60).map(function(r){return epCard(r.x,r.ep)}).join("");
+    g.innerHTML=html||'<p class="muted srch-msg">لا توجد نتائج مطابقة.</p>';
+  }
+  function pos(){var h=document.querySelector("header");document.getElementById("srch").style.top=(h?h.getBoundingClientRect().bottom:0)+"px"}
+  window.srchRun=function(){clearTimeout(timer);timer=setTimeout(render,120)};
+  window.srchTab=function(f){ftab=f;document.querySelectorAll("#srchTabs .srch-tab").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-f")===f)});render()};
+  window.srchOpen=function(v){
+    var o=document.getElementById("srch"), q2=document.getElementById("q2");
+    try{closeDrawer()}catch(e){} pos();
+    q2.value=v||"";o.classList.add("open");o.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";render();
+    q2.focus();try{q2.setSelectionRange(q2.value.length,q2.value.length)}catch(e){}
+  };
+  window.srchClose=function(){
+    var o=document.getElementById("srch");o.classList.remove("open");o.setAttribute("aria-hidden","true");document.body.style.overflow="";
+    document.getElementById("q2").value="";var q=document.getElementById("q");if(q)q.value="";
+  };
+  window.search=function(){var q=document.getElementById("q");srchOpen(q?q.value:"")};
+  document.getElementById("srchGrid").addEventListener("click",function(e){if(e.target.closest("a"))setTimeout(srchClose,0)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("srch").classList.contains("open"))srchClose()});
 })();
 </script>
 <div id="toast" class="toast"></div>
