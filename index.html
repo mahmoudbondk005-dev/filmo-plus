@@ -244,6 +244,28 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 .nh-hero-txt h2{font-size:20px}
 .nh-hero-txt p{font-size:13px;-webkit-line-clamp:2}
 }
+
+/* ===== آخر الأعمال (سلايدر كبير) + أقسام بأيقونات ===== */
+.lat-wrap{position:relative;margin:16px 0 20px}
+.lat-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:none}
+.lat-row::-webkit-scrollbar{display:none}
+.lat-row .card{flex:0 0 72%;max-width:340px;scroll-snap-align:start}
+.lat-row .card .poster{aspect-ratio:2/3.05;border-radius:22px}
+.lat-row .card .body{position:absolute;right:0;left:0;bottom:0;padding:56px 14px 16px;background:linear-gradient(180deg,transparent,rgba(5,7,11,.93) 62%);border-radius:0 0 22px 22px;text-align:center;pointer-events:none}
+.lat-row .card .body h3{font-size:16px;line-height:1.55;-webkit-line-clamp:2}
+.lat-row .card .body .meta{display:none}
+.lat-row .poster-rating{top:12px;right:12px;width:42px;height:42px;padding:0;justify-content:center;border-radius:50%;border:2.5px solid var(--gold);font-size:13px}
+.lat-row .poster-rating .st{display:none}
+.lat-row .poster-type{display:inline-block;position:absolute;top:14px;left:12px;z-index:3;padding:4px 14px;border-radius:999px;background:var(--gold);color:#111;font-size:12px;font-weight:700}
+.lat-row .fav-btn{display:none}
+.lat-next{position:absolute;left:0;top:40%;z-index:6;width:44px;height:92px;border:0;border-radius:0 18px 18px 0;background:rgba(20,24,33,.96);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.lat-next:hover{color:var(--gold)}
+.nh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;margin:0 0 22px;padding:0;border:0;background:none}
+.nh-tab{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:62px;padding:0 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:#fff;font-size:16px;font-weight:700;text-align:right}
+.nh-tab svg{flex:0 0 auto;width:26px;height:26px}
+.nh-tab.on{background:var(--gold);border-color:var(--gold);color:#111}
+@media (min-width:720px){.lat-row .card{flex-basis:260px}}
+@media (min-width:900px){.nh-tabs{grid-template-columns:repeat(6,1fr)}.nh-tab{min-height:54px;font-size:15px;padding:0 14px}}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -286,15 +308,14 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 <main id="homePage" class="wrap">
   <div id="newHome">
     <h1 class="sr-only">سيما سيما | أفلام ومسلسلات</h1>
-    <section id="nhHero" class="nh-hero" aria-label="عمل مميز"></section>
-    <div class="nh-head"><h2>الأعلى تقييماً</h2><button type="button" class="nh-arrow" aria-label="التالي" onclick="nhNext()">&#8249;</button></div>
-    <div class="feat-wrap"><div id="featRow" class="grid rowmode feat"></div></div>
-    <div class="nh-head"><h2>أحدث الإضافات</h2></div>
+    <div class="lat-wrap"><div id="latRow" class="lat-row"></div><button type="button" class="lat-next" aria-label="التالي" onclick="nhNext()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
     <nav id="nhTabs" class="nh-tabs" aria-label="أقسام">
-      <button type="button" class="nh-tab on" data-t="all" onclick="nhTab('all')">الكل</button>
-      <button type="button" class="nh-tab" data-t="movies" onclick="nhTab('movies')">أفلام</button>
-      <button type="button" class="nh-tab" data-t="series" onclick="nhTab('series')">مسلسلات</button>
-      <button type="button" class="nh-tab" data-t="eps" onclick="nhTab('eps')">آخر الحلقات</button>
+      <button type="button" class="nh-tab on" data-t="all" onclick="nhTab('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الكل</span></button>
+      <button type="button" class="nh-tab" data-t="new" onclick="nhTab('new')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>جديد سيما سيما</span></button>
+      <button type="button" class="nh-tab" data-t="أفلام عربي" onclick="nhTab('أفلام عربي')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9h5M3 15h5M16 9h5M16 15h5"/></svg><span>أفلام عربي</span></button>
+      <button type="button" class="nh-tab" data-t="أفلام أجنبي" onclick="nhTab('أفلام أجنبي')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9h5M3 15h5M16 9h5M16 15h5"/></svg><span>أفلام أجنبي</span></button>
+      <button type="button" class="nh-tab" data-t="مسلسلات عربي" onclick="nhTab('مسلسلات عربي')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg><span>مسلسلات عربي</span></button>
+      <button type="button" class="nh-tab" data-t="مسلسلات أجنبي" onclick="nhTab('مسلسلات أجنبي')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg><span>مسلسلات أجنبي</span></button>
     </nav>
     <div id="newGrid" class="grid nh-grid"></div>
     <nav id="nhPager" class="nh-pager" aria-label="الصفحات"></nav>
@@ -394,11 +415,11 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 (function(){
   var tab="all", page=1, PER=18;
   function num(x){var n=Number(x.id);return isNaN(n)?0:n}
+  function sorted(){return allItems.slice().sort(function(p,q){return num(q)-num(p)})}
   function items(){
-    var a=allItems.slice().sort(function(p,q){return num(q)-num(p)});
-    if(tab==="movies")a=a.filter(function(x){return !isSeries(x.type)});
-    else if(tab==="series")a=a.filter(function(x){return isSeries(x.type)});
-    else if(tab==="eps")a=a.filter(function(x){return isSeries(x.type)&&x.episodes&&x.episodes.length});
+    var a=sorted();
+    if(tab==="new")a=a.slice(0,30);
+    else if(tab!=="all")a=a.filter(function(x){return x.type===tab});
     return a;
   }
   function pager(total){
@@ -414,13 +435,7 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
   }
   window.renderNewHome=function(){
     if(!allItems.length)return;
-    var all=allItems.slice().sort(function(p,q){return num(q)-num(p)});
-    var top=all.slice(0,40).sort(function(a,b){return (+b.rating||0)-(+a.rating||0)}).slice(0,10);
-    document.getElementById("featRow").innerHTML=top.map(card).join("");
-    var h=top[0], hb=document.getElementById("nhHero");
-    if(h&&hb){ var hp=safe(prettyPath(h)), hi=safe(h.img||PLACEHOLDER), clk='onclick="cacheMovieForNavigation('+safe(h.id)+')"';
-      var meta=(h.rating?'<span class="r">&#9733; '+safe(h.rating)+'</span>':'')+(h.type?'<span>'+safe(h.type)+'</span>':'')+(h.year?'<span>'+safe(h.year)+'</span>':'')+(h.duration?'<span>'+safe(h.duration)+'</span>':'');
-      hb.innerHTML='<img class="nh-hero-bg" src="'+hi+'" alt="" aria-hidden="true"><div class="nh-hero-in"><a class="nh-hero-poster" href="'+hp+'" '+clk+'><img src="'+hi+'" alt="'+safe(h.name)+'" onerror="this.onerror=null;this.src=PLACEHOLDER"></a><div class="nh-hero-txt"><span class="nh-kicker">مميز الآن</span><h2>'+safe(h.name)+'</h2><div class="nh-meta">'+meta+'</div><p>'+safe((h.desc||"").slice(0,240))+'</p><a class="nh-cta" href="'+hp+'" '+clk+'>تفاصيل العمل</a></div></div>'; }
+    document.getElementById("latRow").innerHTML=sorted().slice(0,10).map(card).join("");
     var list=items(), max=Math.max(1,Math.ceil(list.length/PER)); if(page>max)page=max;
     document.getElementById("newGrid").innerHTML=list.slice((page-1)*PER,page*PER).map(card).join("")||'<p class="muted" style="grid-column:1/-1;text-align:center">لا توجد أعمال في هذا القسم بعد.</p>';
     pager(list.length);
@@ -429,7 +444,7 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
     document.querySelectorAll("#nhTabs .nh-tab").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)});
     renderNewHome()};
   window.nhPage=function(p){page=p;renderNewHome();var t=document.getElementById("nhTabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
-  window.nhNext=function(){var r=document.getElementById("featRow");if(r)r.scrollBy({left:-r.clientWidth*.8,behavior:"smooth"})};
+  window.nhNext=function(){var r=document.getElementById("latRow");if(r)r.scrollBy({left:-r.clientWidth*.7,behavior:"smooth"})};
   var h=document.getElementById("homePage");
   Array.prototype.forEach.call(h.children,function(el){if(el.id!=="newHome"&&el.id!=="favoritesSection"&&el.id!=="historySection")el.classList.add("old-home")});
   renderNewHome();
