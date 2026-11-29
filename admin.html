@@ -92,28 +92,6 @@ img,video,iframe{max-width:100%}
     للأفلام: حط رابط واحد للمشاهدة.<br>
     للمسلسلات: ضيف الحلقات من قسم الحلقات بالأسفل.
   </div>
-  <div class="tmdb-box" id="cimaImportBox">
-    <h3>🔗 استيراد روابط من CimaLight</h3>
-    <label>رابط صفحة الفيلم أو الحلقة على CimaLight</label>
-    <div class="tmdb-row">
-      <input id="cimaSourceUrl" type="url" placeholder="https://e.cimalight.co/downloads.php?vid=...">
-      <button type="button" class="secondary" onclick="openCimaSource()">فتح المصدر</button>
-    </div>
-    <p class="tmdb-hint">افتح صفحة المصدر، وانسخ عناوين روابط السيرفرات التي تريد استخدامها، ثم الصقها هنا. المتصفح قد يمنع قراءة صفحة خارجية مباشرةً بسبب قيود الحماية (CORS).</p>
-    <label>نوع الروابط</label>
-    <select id="cimaImportType">
-      <option value="watch">روابط مشاهدة</option>
-      <option value="download">روابط تحميل</option>
-    </select>
-    <label>الصق الروابط (رابط في كل سطر، ويمكن لصق عدة روابط)</label>
-    <textarea id="cimaImportLinks" rows="5" placeholder="https://vidspeeds.org/d/....html"></textarea>
-    <div class="btns">
-      <button type="button" onclick="importCimaLinks()">إضافة الروابط إلى النموذج</button>
-      <button type="button" class="secondary" onclick="document.getElementById('cimaImportLinks').value=''">مسح</button>
-    </div>
-    <div id="cimaImportMsg" class="msg"></div>
-  </div>
-
 
   <div class="tmdb-box">
     <h3>🔍 جلب بيانات تلقائي من TMDB</h3>
@@ -317,89 +295,6 @@ function showAdmin() {
   document.getElementById("adminPanel").classList.remove("hidden");
   toggleEpisodesUI();
   loadList();
-}
-
-
-/* CimaLight link importer: imports copied server URLs into the current form.
-   Cross-origin pages cannot reliably be scraped from this static admin page. */
-function openCimaSource() {
-  const raw = document.getElementById("cimaSourceUrl").value.trim();
-  let u;
-  try { u = new URL(raw); } catch { showCimaImportMsg("اكتب رابط صفحة صحيح أولاً", false); return; }
-  if (!/^https?:$/.test(u.protocol) || !/(^|\.)cimalight\.co$/i.test(u.hostname)) {
-    showCimaImportMsg("الرابط لازم يكون من نطاق CimaLight", false); return;
-  }
-  window.open(u.href, "_blank", "noopener");
-  showCimaImportMsg("اتفتحت صفحة المصدر. انسخ عناوين روابط السيرفرات والصقها هنا.", true);
-}
-function showCimaImportMsg(text, ok) {
-  const el = document.getElementById("cimaImportMsg");
-  if (!el) return;
-  el.style.display = "block";
-  el.style.background = ok ? "#173d25" : "#4a2020";
-  el.textContent = text;
-}
-function importCimaLinks() {
-  const raw = document.getElementById("cimaImportLinks").value.trim();
-  if (!raw) { showCimaImportMsg("الصق رابطًا واحدًا على الأقل", false); return; }
-  const links = parseLinks(raw);
-  const unique = [...new Set(links.map(x => {
-    const m = String(x).match(/<iframe[^>]*src=["']([^"']+)/i);
-    return normUrl(m ? m[1] : x);
-  }).filter(x => /^https?:\/\//i.test(x)))];
-  if (!unique.length) { showCimaImportMsg("لم أجد روابط صالحة. الصق عناوين URL كاملة.", false); return; }
-
-  const type = document.getElementById("cimaImportType").value;
-  const series = isSeries(document.getElementById("category").value);
-  let added = 0;
-
-  if (!series) {
-    if (type === "watch") {
-      unique.forEach(url => {
-        const exists = [...document.querySelectorAll("#watchList [data-watch-url]")].some(el => fromEmbedCode(el.value.trim()) === url);
-        if (!exists) { addWatchRow("", url); added++; }
-      });
-    } else {
-      unique.forEach(url => {
-        const exists = [...document.querySelectorAll("#downloadsList [data-dl-url]")].some(el => el.value.trim() === url);
-        if (!exists) { addDownloadRow("", url); added++; }
-      });
-    }
-  } else {
-    let row;
-    if (document.getElementById("seasons_enabled").checked) {
-      let boxes = document.querySelectorAll('[id^="seasonEps-"]');
-      if (!boxes.length) { addSeasonRow(); boxes = document.querySelectorAll('[id^="seasonEps-"]'); }
-      const box = boxes[boxes.length - 1];
-      if (!box.querySelector(".ep-row")) addSeasonEpisodeRow(box.id.replace("seasonEps-", ""));
-      const rows = box.querySelectorAll(".ep-row");
-      row = rows[rows.length - 1];
-      if (type === "watch") {
-        const input = row.querySelector("[data-sep-url]");
-        const current = input.value.trim();
-        const toAdd = unique.filter(u => !current.split(/\s+/).includes(u));
-        if (toAdd.length) { input.value = [current, ...toAdd].filter(Boolean).join(" "); added += toAdd.length; }
-      } else {
-        const current = allVals(row, "[data-sep-dl]").split(/\s+/);
-        unique.forEach(u => { if (!current.includes(u)) { epAddDl(row, "data-sep-dl", u); added++; } });
-      }
-    } else {
-      if (!document.querySelector("#episodesList .ep-row")) addEpisodeRow();
-      const rows = document.querySelectorAll("#episodesList .ep-row");
-      row = rows[rows.length - 1];
-      if (type === "watch") {
-        const input = row.querySelector("[data-ep-url]");
-        const current = input.value.trim();
-        const toAdd = unique.filter(u => !current.split(/\s+/).includes(u));
-        if (toAdd.length) { input.value = [current, ...toAdd].filter(Boolean).join(" "); added += toAdd.length; }
-      } else {
-        const current = allVals(row, "[data-ep-dl]").split(/\s+/);
-        unique.forEach(u => { if (!current.includes(u)) { epAddDl(row, "data-ep-dl", u); added++; } });
-      }
-    }
-  }
-  showCimaImportMsg(added ? "تمت إضافة " + added + " رابط إلى النموذج. راجعها ثم اضغط حفظ." : "كل الروابط موجودة بالفعل.", true);
-  if (added) document.getElementById("cimaImportLinks").value = "";
 }
 
 function showLoginMsg(text) {
@@ -1266,7 +1161,7 @@ function escapeAttr(s) {
     bar.style.cssText="position:fixed;left:10px;bottom:10px;z-index:9999;display:flex;align-items:center;gap:8px;background:#171d27;border:1px solid #2a3649;border-radius:14px;padding:8px 10px;font-size:12px;color:#e6ebf3;max-width:calc(100vw - 20px)";
     bar.innerHTML='<button type="button" id="clipBtn" style="background:#ffb000;color:#111;border:0;border-radius:10px;padding:8px 10px;font-weight:800;font-family:inherit;cursor:pointer;width:auto;margin:0">\u{1F4CB} إضافة الرابط المنسوخ</button><label style="display:flex;align-items:center;gap:4px;margin:0;cursor:pointer;width:auto"><input type="checkbox" id="clipAuto" style="width:auto;margin:0"> تلقائي</label><span id="clipMsg" style="color:#ffb000"></span>';
     document.body.appendChild(bar);
-    var cb=$("clipAuto");cb.checked=localStorage.getItem(KEY_AUTO)==="1";
+    var cb=$("clipAuto");cb.checked=localStorage.getItem(KEY_AUTO)!=="0";
     cb.addEventListener("change",function(){localStorage.setItem(KEY_AUTO,cb.checked?"1":"0");if(cb.checked)readClip(true);});
     $("clipBtn").addEventListener("click",function(){readClip(true);});
     window.addEventListener("focus",auto);
