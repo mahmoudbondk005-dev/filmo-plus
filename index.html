@@ -331,6 +331,18 @@ body.drawer-open .drawer{transform:none;visibility:visible}
 .srch-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:52vh;text-align:center;color:#3a4566}
 .srch-empty h3{margin:14px 0 0;font-size:24px;font-weight:700;color:#fff}
 .srch-empty p{margin:0;font-size:17px;color:#7d86a3}
+
+/* ===== إصلاح الموبايل: منع اتساع الصفحة وتكسير أسماء الأقسام ===== */
+html{overflow-x:hidden}
+main,#newHome,.lat-wrap,.lat-row{min-width:0;max-width:100%}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.nh-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.nh-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.nh-tab{min-width:0;white-space:normal;padding:0 12px;gap:10px;font-size:15px;line-height:1.3;text-align:right}
+.nh-tab span{min-width:0;overflow-wrap:anywhere}
+.nh-tab svg{width:24px;height:24px}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -1590,9 +1602,9 @@ function bnGo(t,btn){
   document.querySelectorAll("#bottomNav button").forEach(function(b){b.classList.toggle("active",b===btn);});
   var h=document.querySelector("header"); if(h) h.classList.remove("hide");
   if(t==="home"){ if(typeof home==="function") home(); window.scrollTo({top:0,behavior:"smooth"}); }
-  else if(t==="movies"||t==="series"){ var el=document.getElementById(t==="movies"?"ar-movies":"ar-series"); if(el) el.scrollIntoView({behavior:"smooth"}); }
+  else if(t==="movies"||t==="series"){ if(typeof drGo==="function") drGo(t); }
   else if(t==="fav"){ if(typeof showFavorites==="function") showFavorites(); }
-  else if(t==="search"){ window.scrollTo({top:0,behavior:"smooth"}); var q=document.getElementById("q"); if(q) setTimeout(function(){q.focus();},350); }
+  else if(t==="search"){ if(typeof srchOpen==="function") srchOpen(""); }
 }
 (function(){
   var last=window.scrollY||0, h=document.querySelector("header");
