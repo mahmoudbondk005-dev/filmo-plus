@@ -4,6 +4,8 @@
 <link rel="preconnect" href="https://axvibvssjizkrfdqlyow.supabase.co" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
 <title>تفاصيل الفيلم | سيما سيما</title>
 <meta name="description" content="سيما سيما منصة لمشاهدة الأفلام والمسلسلات العربية والأجنبية.">
 <meta name="robots" content="noindex,follow">
@@ -115,6 +117,59 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
 .foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;text-decoration:none;color:#dfe3eb}
 .foot-copy{margin:0;color:#8f95a1;font-size:13px}
 footer{background:#0b0e15;border-top:1px solid var(--line)}
+
+/* ===== CORE v3: نظام التصميم (ذهبي #ffb000 على #090b10) ===== */
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--card2:#1a2030;--line:#222a38;--text:#f5f5f5;--muted:#9aa3b2}
+body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{background:rgba(9,11,16,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header nav{padding:10px 16px 12px!important;gap:10px!important}
+nav .topbar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+header .logo{display:flex;align-items:center;gap:9px;font-size:inherit;text-shadow:none}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.logo-txt b{font-size:23px;font-weight:800;color:var(--gold);letter-spacing:-.3px}
+.logo-txt small{font-size:11px;font-weight:500;color:var(--muted)}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s}
+.nav-pill:hover{border-color:var(--gold)}
+.nav-search{display:none}
+header .menu-toggle{display:none!important}
+.search{display:flex!important;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,176,0,.15)}
+.menu-panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.menu-panel a:hover{background:rgba(255,176,0,.1);color:var(--gold)}
+.head{padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.head h2{font-size:20px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(4,1fr);gap:20px 14px}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(6,1fr)}}
+.grid.rowmode,.rowmode{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:none}
+.grid.rowmode::-webkit-scrollbar{display:none}
+.grid.rowmode .card,.rowmode .card{flex:0 0 130px;scroll-snap-align:start}
+@media (min-width:600px){.grid.rowmode .card,.rowmode .card{flex-basis:168px}}
+.card{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;position:relative}
+.card-link{display:block;color:inherit;text-decoration:none}
+.card .poster{aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover .poster{transform:translateY(-4px);border-color:rgba(255,176,0,.65);box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.poster::after{background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 30%,transparent 70%,rgba(0,0,0,.4))}
+.card .body{position:static;padding:9px 2px 0;background:none;text-align:right;pointer-events:auto}
+.card .body h3{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .body .meta{margin-top:2px;font-size:11.5px;color:var(--muted)}
+.poster-rating{top:8px;right:8px;left:auto;display:inline-flex;align-items:center;gap:3px;width:auto;height:auto;padding:4px 9px;border-radius:999px;background:rgba(9,11,16,.78);border:1px solid rgba(255,176,0,.4);color:var(--gold);font-size:11.5px;font-weight:800;backdrop-filter:blur(6px)}
+.poster-rating .st{display:inline-block}
+.poster-type,.poster-watermark{display:none}
+.fav-btn{position:absolute;top:8px;left:8px;right:auto;z-index:4;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(9,11,16,.72);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.fav-btn.on{color:#ff4d5e;border-color:#ff4d5e}
+@media (hover:none){.card:hover .poster{transform:none;box-shadow:none;border-color:var(--line)}}
+@media (prefers-reduced-motion:reduce){.card .poster,.search,.nav-pill{transition:none}}
+footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px solid var(--line);text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
+.foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:#dfe3eb;text-decoration:none;transition:border-color .15s,color .15s}
+.foot-links a:hover{border-color:var(--gold);color:var(--gold)}
+.foot-copy{margin:0;color:var(--muted);font-size:13px}
+.to-top{position:fixed;left:14px;bottom:18px;z-index:30;width:44px;height:44px;border:0;border-radius:12px;background:var(--gold);color:#111;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
 /* ===== صفحة العمل: ترتيب جديد (بنفس الألوان) ===== */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:12.5px;color:#8f95a1}
 .crumbs a{color:#8f95a1;text-decoration:none}.crumbs a:hover{color:var(--gold)}
@@ -146,22 +201,6 @@ footer{background:#0b0e15;border-top:1px solid var(--line)}
 .ep-servers{grid-template-columns:repeat(2,1fr)}
 }
 
-/* ===== هيدر جديد: شريط ذهبي بشعار + تصفح الأقسام + بحث ===== */
-:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
-header{background:var(--gold)!important;border-bottom:0!important;box-shadow:0 6px 22px #0006!important}
-nav .topbar{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
-header .logo{color:#111!important;text-shadow:none!important;font-size:inherit!important;gap:8px!important}
-header .logo-mark{border-color:#111!important;box-shadow:none!important;width:36px!important;height:30px!important}
-header .logo-mark:before{background:#111!important;box-shadow:0 6px 0 #111,0 12px 0 #111!important;height:2px!important}
-header .logo-mark:after{border-left-color:#111!important}
-.logo-txt{display:flex;flex-direction:column;line-height:1.15}
-.logo-txt b{font-size:22px;font-weight:900;letter-spacing:-.5px}
-.logo-txt small{font-size:11px;font-weight:700;opacity:.8}
-.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:0;border-radius:12px;background:#11141c;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
-.nav-search{width:42px;height:42px;border:0;border-radius:12px;background:#11141c;color:var(--gold);font-size:22px;cursor:pointer}
-header .menu-toggle{display:none!important}
-header nav{padding:8px 14px 8px!important}
-.search{display:none!important}.search.open{display:flex!important}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */

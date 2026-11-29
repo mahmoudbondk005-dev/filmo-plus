@@ -4,6 +4,8 @@
 <link rel="preconnect" href="https://axvibvssjizkrfdqlyow.supabase.co" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
 <title>سيما سيما | أفلام ومسلسلات</title>
 <meta name="description" content="سيما سيما منصة لمشاهدة الأفلام والمسلسلات العربية والأجنبية.">
 <link rel="canonical" href="https://cimacima.online/">
@@ -147,110 +149,100 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
 .detail-poster{aspect-ratio:2/3;background:#0f1622;border-radius:12px;overflow:hidden}
 .detail-poster>#dimg{height:100%!important;margin:0!important;object-fit:cover}
 
-/* ===== تحديث التصميم: ترتيب أنظف بنفس الألوان (ذهبي #ffb000 / خلفية #090b10 / كروت #141821) ===== */
-:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
-body{background:radial-gradient(900px 380px at 85% -80px,#ffb00012,transparent 70%),var(--bg);line-height:1.6}
-header{background:rgba(9,11,16,.94);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #ffb00022,0 10px 30px #0005}
-.search{background:var(--card);border-color:var(--line);transition:border-color .2s,box-shadow .2s}
-.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #ffb00022}
-.menu-panel{background:var(--card);border-color:var(--line)}
-.menu-panel a{transition:background .15s,color .15s}
-.menu-panel a:hover{background:#ffb00014;color:var(--gold)}
-.hero{position:relative;overflow:hidden;margin:22px 0 10px;padding:44px 34px;min-height:240px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,#171d2b 0%,#10141d 55%,#2a1e05 130%);display:flex;flex-direction:column;justify-content:center}
-.hero::before{content:"";position:absolute;inset:auto auto -90px -70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#ffb00033,transparent 70%);pointer-events:none}
-.hero h1{position:relative;font-size:34px;line-height:1.35;margin:0 0 10px}
-.hero p{position:relative;margin:0 0 6px;max-width:520px}
-.hero .btn{position:relative;align-self:flex-start;border-radius:999px;padding:12px 26px;box-shadow:0 8px 22px #ffb00033;transition:transform .15s,box-shadow .15s}
-.hero .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #ffb00044}
-main>section{margin:38px 0}
-.head{padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.head h2{font-size:21px;position:relative}
-.head h2::after{content:"";position:absolute;right:0;bottom:-12px;width:46px;height:3px;border-radius:3px;background:var(--gold)}
-.grid{gap:16px}
-.card{border-radius:14px;box-shadow:0 6px 18px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
-.card:hover{border-color:#ffb00066;box-shadow:0 12px 28px #0007,0 0 0 1px #ffb00033}
-.card .poster{border-radius:0}
-.poster-rating{background:rgba(9,11,16,.88);border-color:#ffb00044;color:var(--gold)}
-.grid.rowmode{padding:4px 2px 12px}
-footer{margin-top:60px;padding:34px 18px;background:#0b0e15;border-top:1px solid var(--line)}
-footer a{color:#c8ccd4;transition:color .15s}
-footer a:hover{color:var(--gold)}
-@media (max-width:720px){
-.hero{padding:26px 20px;min-height:190px;border-radius:16px;text-align:right}
-.hero h1{font-size:24px}
-.hero .btn{padding:11px 22px}
-main>section{margin:28px 0}
-.head h2{font-size:18px}
-.grid{gap:11px}
-}
-@media (hover:none){.card:hover{box-shadow:0 6px 18px #0004;border-color:var(--line)}.hero .btn:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){.card,.hero .btn,.search{transition:none}}
 
-/* ===== شكل الكروت والتصفح (أسلوب شائع في مواقع الأفلام بتصميمنا) ===== */
-.qnav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
-.qnav::-webkit-scrollbar{display:none}
-.qchip{flex:0 0 auto;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#dfe3eb;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.qchip:hover,.qchip.on{background:var(--gold);border-color:var(--gold);color:#111}
-.card-link{position:relative}
-.card .body{position:absolute;right:0;left:0;bottom:0;padding:34px 8px 10px;background:linear-gradient(180deg,transparent,rgba(5,7,11,.92) 60%);text-align:center;pointer-events:none}
-.card .body h3{margin:0;font-size:13px;line-height:1.5;font-weight:800;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .body .meta{margin-top:2px;font-size:11px;color:#c8ccd4}
-.poster::after{background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%)}
-.poster-rating{top:8px;right:8px;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%;border:2px solid var(--gold);font-size:12px}
-.poster-rating .st{display:none}
-.poster-type{position:absolute;top:10px;left:8px;z-index:3;padding:3px 10px;border-radius:999px;background:var(--gold);color:#111;font-size:11px;font-weight:900}
-.poster-watermark{display:none}
-.fav-btn{position:absolute;top:50px;right:8px;z-index:4;width:34px;height:34px;border-radius:50%;border:2px solid #ffffff55;background:rgba(9,11,16,.7);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.fav-btn.on{color:#ff4d5e;border-color:#ff4d5e}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
-.foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;text-decoration:none}
-.foot-copy{margin:0;color:#8f95a1;font-size:13px}
-.to-top{position:fixed;left:14px;bottom:18px;z-index:30;width:44px;height:44px;border:0;border-radius:12px;background:var(--gold);color:#111;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0007;opacity:0;pointer-events:none;transition:opacity .2s}
-.to-top.show{opacity:1;pointer-events:auto}
-@media (max-width:720px){
-.grid{grid-template-columns:repeat(3,1fr);gap:9px}
-.card .body{padding:28px 6px 8px}
-.card .body h3{font-size:11.5px}
-.poster-rating{width:30px;height:30px;font-size:10.5px}
-.fav-btn{top:44px;width:28px;height:28px;font-size:14px}
-.poster-type{font-size:10px;padding:2px 8px}
-.grid.rowmode .card{flex-basis:112px}
-}
-
-/* ===== هيدر جديد: شريط ذهبي بشعار + تصفح الأقسام + بحث ===== */
-:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
-header{background:var(--gold)!important;border-bottom:0!important;box-shadow:0 6px 22px #0006!important}
-nav .topbar{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
-header .logo{color:#111!important;text-shadow:none!important;font-size:inherit!important;gap:8px!important}
-header .logo-mark{border-color:#111!important;box-shadow:none!important;width:36px!important;height:30px!important}
-header .logo-mark:before{background:#111!important;box-shadow:0 6px 0 #111,0 12px 0 #111!important;height:2px!important}
-header .logo-mark:after{border-left-color:#111!important}
+/* ===== CORE v3: نظام التصميم (ذهبي #ffb000 على #090b10) ===== */
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--card2:#1a2030;--line:#222a38;--text:#f5f5f5;--muted:#9aa3b2}
+body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{background:rgba(9,11,16,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header nav{padding:10px 16px 12px!important;gap:10px!important}
+nav .topbar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+header .logo{display:flex;align-items:center;gap:9px;font-size:inherit;text-shadow:none}
 .logo-txt{display:flex;flex-direction:column;line-height:1.15}
-.logo-txt b{font-size:22px;font-weight:900;letter-spacing:-.5px}
-.logo-txt small{font-size:11px;font-weight:700;opacity:.8}
-.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:0;border-radius:12px;background:#11141c;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
-.nav-search{width:42px;height:42px;border:0;border-radius:12px;background:#11141c;color:var(--gold);font-size:22px;cursor:pointer}
+.logo-txt b{font-size:23px;font-weight:800;color:var(--gold);letter-spacing:-.3px}
+.logo-txt small{font-size:11px;font-weight:500;color:var(--muted)}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s}
+.nav-pill:hover{border-color:var(--gold)}
+.nav-search{display:none}
 header .menu-toggle{display:none!important}
-header nav{padding:8px 14px 8px!important}
-.search{display:none!important}.search.open{display:flex!important}
+.search{display:flex!important;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,176,0,.15)}
+.menu-panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.menu-panel a:hover{background:rgba(255,176,0,.1);color:var(--gold)}
+.head{padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.head h2{font-size:20px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(4,1fr);gap:20px 14px}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(6,1fr)}}
+.grid.rowmode,.rowmode{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:none}
+.grid.rowmode::-webkit-scrollbar{display:none}
+.grid.rowmode .card,.rowmode .card{flex:0 0 130px;scroll-snap-align:start}
+@media (min-width:600px){.grid.rowmode .card,.rowmode .card{flex-basis:168px}}
+.card{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;position:relative}
+.card-link{display:block;color:inherit;text-decoration:none}
+.card .poster{aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover .poster{transform:translateY(-4px);border-color:rgba(255,176,0,.65);box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.poster::after{background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 30%,transparent 70%,rgba(0,0,0,.4))}
+.card .body{position:static;padding:9px 2px 0;background:none;text-align:right;pointer-events:auto}
+.card .body h3{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .body .meta{margin-top:2px;font-size:11.5px;color:var(--muted)}
+.poster-rating{top:8px;right:8px;left:auto;display:inline-flex;align-items:center;gap:3px;width:auto;height:auto;padding:4px 9px;border-radius:999px;background:rgba(9,11,16,.78);border:1px solid rgba(255,176,0,.4);color:var(--gold);font-size:11.5px;font-weight:800;backdrop-filter:blur(6px)}
+.poster-rating .st{display:inline-block}
+.poster-type,.poster-watermark{display:none}
+.fav-btn{position:absolute;top:8px;left:8px;right:auto;z-index:4;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(9,11,16,.72);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.fav-btn.on{color:#ff4d5e;border-color:#ff4d5e}
+@media (hover:none){.card:hover .poster{transform:none;box-shadow:none;border-color:var(--line)}}
+@media (prefers-reduced-motion:reduce){.card .poster,.search,.nav-pill{transition:none}}
+footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px solid var(--line);text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
+.foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:#dfe3eb;text-decoration:none;transition:border-color .15s,color .15s}
+.foot-links a:hover{border-color:var(--gold);color:var(--gold)}
+.foot-copy{margin:0;color:var(--muted);font-size:13px}
+.to-top{position:fixed;left:14px;bottom:18px;z-index:30;width:44px;height:44px;border:0;border-radius:12px;background:var(--gold);color:#111;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
 
-/* ===== الصفحة الرئيسية الجديدة ===== */
+/* ===== الصفحة الرئيسية ===== */
 #homePage:not(.filtered)>.old-home{display:none!important}
 #homePage.filtered #newHome{display:none}
-.feat-wrap{position:relative;margin:14px 0 16px}
-.feat.grid{display:flex}
-.feat .card{flex:0 0 31%;max-width:230px}
-.feat-next{position:absolute;left:4px;top:42%;z-index:6;width:38px;height:56px;border:0;border-radius:10px;background:rgba(9,11,16,.88);color:var(--gold);font-size:28px;cursor:pointer}
-.nh-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;justify-content:center;scrollbar-width:none}
+.nh-hero{position:relative;overflow:hidden;margin:16px 0 30px;border:1px solid var(--line);border-radius:22px;background:var(--card);min-height:300px;display:flex;align-items:flex-end}
+.nh-hero-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.2)}
+.nh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,11,16,.85),rgba(9,11,16,.15) 70%)}
+.nh-hero-in{position:relative;z-index:2;display:flex;gap:18px;align-items:flex-end;width:100%;padding:22px}
+.nh-hero-poster{flex:0 0 120px;aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.nh-hero-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.nh-hero-txt{flex:1 1 0;min-width:0}
+.nh-kicker{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--gold);color:#111;font-size:12px;font-weight:800;margin-bottom:8px}
+.nh-hero-txt h2{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:800}
+.nh-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:13px;color:#d6dae3}
+.nh-meta span{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
+.nh-meta .r{color:var(--gold);font-weight:800}
+.nh-hero-txt p{margin:0 0 14px;color:#c8ccd6;font-size:14px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:620px}
+.nh-cta{display:inline-block;padding:11px 26px;border-radius:12px;background:var(--gold);color:#111;font-weight:800;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.nh-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,176,0,.3)}
+.nh-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.nh-head h2{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.nh-head h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--gold)}
+.nh-arrow{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--gold);font-size:22px;line-height:1;cursor:pointer}
+.nh-arrow:hover{border-color:var(--gold)}
+.feat-wrap{margin-bottom:30px}
+.nh-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--card);scrollbar-width:none}
 .nh-tabs::-webkit-scrollbar{display:none}
-.nh-tab{flex:0 0 auto;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#dfe3eb;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
-.nh-tab.on{background:var(--gold);border-color:var(--gold);color:#111}
-.nh-grid{margin-bottom:6px}
-.nh-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 4px}
-.nh-pager button{min-width:44px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nh-tab{flex:1 0 auto;padding:10px 16px;border:0;border-radius:10px;background:transparent;color:#c8ccd6;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.nh-tab:hover{color:#fff}
+.nh-tab.on{background:var(--gold);color:#111}
+.nh-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 4px}
+.nh-pager button{min-width:42px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s}
+.nh-pager button:hover{border-color:var(--gold)}
 .nh-pager button.on{background:var(--gold);border-color:var(--gold);color:#111}
-.nh-pager span{align-self:center;color:#8f95a1}
-@media (min-width:721px){.feat .card{flex-basis:190px}.nh-grid{grid-template-columns:repeat(6,1fr)}}
+.nh-pager span{align-self:center;color:var(--muted)}
+@media (max-width:720px){
+.nh-hero{min-height:260px;border-radius:18px}
+.nh-hero-in{padding:16px;gap:14px}
+.nh-hero-poster{flex-basis:96px}
+.nh-hero-txt h2{font-size:20px}
+.nh-hero-txt p{font-size:13px;-webkit-line-clamp:2}
+}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -292,11 +284,15 @@ header nav{padding:8px 14px 8px!important}
 
 <main id="homePage" class="wrap">
   <div id="newHome">
-    <div class="feat-wrap"><div id="featRow" class="grid rowmode feat"></div><button type="button" class="feat-next" aria-label="التالي" onclick="nhNext()">&#8249;</button></div>
+    <h1 class="sr-only">سيما سيما | أفلام ومسلسلات</h1>
+    <section id="nhHero" class="nh-hero" aria-label="عمل مميز"></section>
+    <div class="nh-head"><h2>الأعلى تقييماً</h2><button type="button" class="nh-arrow" aria-label="التالي" onclick="nhNext()">&#8249;</button></div>
+    <div class="feat-wrap"><div id="featRow" class="grid rowmode feat"></div></div>
+    <div class="nh-head"><h2>أحدث الإضافات</h2></div>
     <nav id="nhTabs" class="nh-tabs" aria-label="أقسام">
-      <button type="button" class="nh-tab on" data-t="all" onclick="nhTab('all')">جديد سيما سيما</button>
-      <button type="button" class="nh-tab" data-t="movies" onclick="nhTab('movies')">أفلام جديدة</button>
-      <button type="button" class="nh-tab" data-t="series" onclick="nhTab('series')">مسلسلات جديدة</button>
+      <button type="button" class="nh-tab on" data-t="all" onclick="nhTab('all')">الكل</button>
+      <button type="button" class="nh-tab" data-t="movies" onclick="nhTab('movies')">أفلام</button>
+      <button type="button" class="nh-tab" data-t="series" onclick="nhTab('series')">مسلسلات</button>
       <button type="button" class="nh-tab" data-t="eps" onclick="nhTab('eps')">آخر الحلقات</button>
     </nav>
     <div id="newGrid" class="grid nh-grid"></div>
@@ -420,6 +416,10 @@ header nav{padding:8px 14px 8px!important}
     var all=allItems.slice().sort(function(p,q){return num(q)-num(p)});
     var top=all.slice(0,40).sort(function(a,b){return (+b.rating||0)-(+a.rating||0)}).slice(0,10);
     document.getElementById("featRow").innerHTML=top.map(card).join("");
+    var h=top[0], hb=document.getElementById("nhHero");
+    if(h&&hb){ var hp=safe(prettyPath(h)), hi=safe(h.img||PLACEHOLDER), clk='onclick="cacheMovieForNavigation('+safe(h.id)+')"';
+      var meta=(h.rating?'<span class="r">&#9733; '+safe(h.rating)+'</span>':'')+(h.type?'<span>'+safe(h.type)+'</span>':'')+(h.year?'<span>'+safe(h.year)+'</span>':'')+(h.duration?'<span>'+safe(h.duration)+'</span>':'');
+      hb.innerHTML='<img class="nh-hero-bg" src="'+hi+'" alt="" aria-hidden="true"><div class="nh-hero-in"><a class="nh-hero-poster" href="'+hp+'" '+clk+'><img src="'+hi+'" alt="'+safe(h.name)+'" onerror="this.onerror=null;this.src=PLACEHOLDER"></a><div class="nh-hero-txt"><span class="nh-kicker">مميز الآن</span><h2>'+safe(h.name)+'</h2><div class="nh-meta">'+meta+'</div><p>'+safe((h.desc||"").slice(0,240))+'</p><a class="nh-cta" href="'+hp+'" '+clk+'>تفاصيل العمل</a></div></div>'; }
     var list=items(), max=Math.max(1,Math.ceil(list.length/PER)); if(page>max)page=max;
     document.getElementById("newGrid").innerHTML=list.slice((page-1)*PER,page*PER).map(card).join("")||'<p class="muted" style="grid-column:1/-1;text-align:center">لا توجد أعمال في هذا القسم بعد.</p>';
     pager(list.length);
