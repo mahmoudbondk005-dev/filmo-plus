@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://axvibvssjizkrfdqlyow.supabase.co" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 
 <title>سيما سيما | أفلام ومسلسلات</title>
 <meta name="description" content="سيما سيما منصة لمشاهدة الأفلام والمسلسلات العربية والأجنبية.">
@@ -266,6 +266,20 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 .nh-tab.on{background:var(--gold);border-color:var(--gold);color:#111}
 @media (min-width:720px){.lat-row .card{flex-basis:260px}}
 @media (min-width:900px){.nh-tabs{grid-template-columns:repeat(6,1fr)}.nh-tab{min-height:54px;font-size:15px;padding:0 14px}}
+
+/* ===== هيدر مركزي: شريط ذهبي، الشعار في النص، زر الأقسام شمال وزر البحث يمين ===== */
+header{background:#090b10!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;box-shadow:none!important}
+header nav{padding:8px 14px!important;gap:8px!important}
+nav .topbar{display:grid!important;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;min-height:66px}
+.hb{width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#f5f5f5;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
+.hb:hover{border-color:var(--gold);color:var(--gold)}
+.hb-more{background:transparent;border-color:transparent}
+header .logo{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;line-height:1.1;cursor:pointer}
+.logo-en{font-family:"Alfa Slab One","Rockwell","Georgia",serif;font-size:30px;line-height:1.1;color:var(--gold);letter-spacing:.3px}
+.logo-ar{margin-top:3px;font-size:14px;font-weight:600;color:#c8ccd6}
+.search{display:none!important}
+.search.open{display:flex!important}
+@media (max-width:380px){.logo-en{font-size:26px}.logo-ar{font-size:13px}}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -292,9 +306,9 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 <header>
 <nav>
   <div class="topbar">
-    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span class="logo-txt"><b>سيما سيما</b><small>مشاهدة أفلام ومسلسلات</small></span></div>
-    <button class="nav-pill" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()">تصفح الأقسام <span aria-hidden="true">&#8964;</span></button>
-    <button class="nav-search" type="button" aria-label="بحث" onclick="toggleSearch()">&#8981;</button>
+    <button class="hb hb-more" type="button" aria-label="بحث" onclick="toggleSearch()"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button>
+    <div class="logo" onclick="home()" role="link" tabindex="0"><span class="logo-en">Cima Cima</span><span class="logo-ar">مشاهدة أفلام ومسلسلات</span></div>
+    <button class="hb hb-menu" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   </div>
   <div class="search"><input id="q" type="search" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="search()" autocomplete="off"><button type="button" aria-label="بحث" onclick="search()">⌕</button></div>
   <div id="menuPanel" class="menu-panel">
