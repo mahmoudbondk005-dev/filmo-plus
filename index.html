@@ -216,6 +216,41 @@ main>section{margin:28px 0}
 .poster-type{font-size:10px;padding:2px 8px}
 .grid.rowmode .card{flex-basis:112px}
 }
+
+/* ===== هيدر جديد: شريط ذهبي بشعار + تصفح الأقسام + بحث ===== */
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
+header{background:var(--gold)!important;border-bottom:0!important;box-shadow:0 6px 22px #0006!important}
+nav .topbar{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+header .logo{color:#111!important;text-shadow:none!important;font-size:inherit!important;gap:8px!important}
+header .logo-mark{border-color:#111!important;box-shadow:none!important;width:36px!important;height:30px!important}
+header .logo-mark:before{background:#111!important;box-shadow:0 6px 0 #111,0 12px 0 #111!important;height:2px!important}
+header .logo-mark:after{border-left-color:#111!important}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.logo-txt b{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.logo-txt small{font-size:11px;font-weight:700;opacity:.8}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:0;border-radius:12px;background:#11141c;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nav-search{width:42px;height:42px;border:0;border-radius:12px;background:#11141c;color:var(--gold);font-size:22px;cursor:pointer}
+header .menu-toggle{display:none!important}
+header nav{padding:8px 14px 8px!important}
+.search{display:none!important}.search.open{display:flex!important}
+
+/* ===== الصفحة الرئيسية الجديدة ===== */
+#homePage:not(.filtered)>.old-home{display:none!important}
+#homePage.filtered #newHome{display:none}
+.feat-wrap{position:relative;margin:14px 0 16px}
+.feat.grid{display:flex}
+.feat .card{flex:0 0 31%;max-width:230px}
+.feat-next{position:absolute;left:4px;top:42%;z-index:6;width:38px;height:56px;border:0;border-radius:10px;background:rgba(9,11,16,.88);color:var(--gold);font-size:28px;cursor:pointer}
+.nh-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;justify-content:center;scrollbar-width:none}
+.nh-tabs::-webkit-scrollbar{display:none}
+.nh-tab{flex:0 0 auto;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#dfe3eb;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.nh-tab.on{background:var(--gold);border-color:var(--gold);color:#111}
+.nh-grid{margin-bottom:6px}
+.nh-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 4px}
+.nh-pager button{min-width:44px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nh-pager button.on{background:var(--gold);border-color:var(--gold);color:#111}
+.nh-pager span{align-self:center;color:#8f95a1}
+@media (min-width:721px){.feat .card{flex-basis:190px}.nh-grid{grid-template-columns:repeat(6,1fr)}}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -242,9 +277,9 @@ main>section{margin:28px 0}
 <header>
 <nav>
   <div class="topbar">
-    <button class="menu-toggle" type="button" aria-label="القائمة" onclick="toggleMenu()">☰</button>
-    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span>سيما سيما</span></div>
-    <div></div>
+    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span class="logo-txt"><b>سيما سيما</b><small>مشاهدة أفلام ومسلسلات</small></span></div>
+    <button class="nav-pill" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()">تصفح الأقسام <span aria-hidden="true">&#8964;</span></button>
+    <button class="nav-search" type="button" aria-label="بحث" onclick="toggleSearch()">&#8981;</button>
   </div>
   <div class="search"><input id="q" type="search" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="search()" autocomplete="off"><button type="button" aria-label="بحث" onclick="search()">⌕</button></div>
   <div id="menuPanel" class="menu-panel">
@@ -256,6 +291,17 @@ main>section{margin:28px 0}
 </header>
 
 <main id="homePage" class="wrap">
+  <div id="newHome">
+    <div class="feat-wrap"><div id="featRow" class="grid rowmode feat"></div><button type="button" class="feat-next" aria-label="التالي" onclick="nhNext()">&#8249;</button></div>
+    <nav id="nhTabs" class="nh-tabs" aria-label="أقسام">
+      <button type="button" class="nh-tab on" data-t="all" onclick="nhTab('all')">جديد سيما سيما</button>
+      <button type="button" class="nh-tab" data-t="movies" onclick="nhTab('movies')">أفلام جديدة</button>
+      <button type="button" class="nh-tab" data-t="series" onclick="nhTab('series')">مسلسلات جديدة</button>
+      <button type="button" class="nh-tab" data-t="eps" onclick="nhTab('eps')">آخر الحلقات</button>
+    </nav>
+    <div id="newGrid" class="grid nh-grid"></div>
+    <nav id="nhPager" class="nh-pager" aria-label="الصفحات"></nav>
+  </div>
   <div class="hero" id="hero">
     <h1>الأفلام والمسلسلات في مكان واحد</h1>
     <p>تصفح الأفلام والمسلسلات العربية والأجنبية بسهولة، وابحث عن اللي نفسك فيه.</p>
@@ -346,6 +392,48 @@ main>section{margin:28px 0}
 </footer>
 <button type="button" id="toTop" class="to-top" aria-label="للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 <script>(function(){var b=document.getElementById("toTop");if(!b)return;addEventListener("scroll",function(){b.classList.toggle("show",scrollY>600)},{passive:true})})();</script>
+<script>function toggleSearch(){var s=document.querySelector(".search");if(!s)return;s.classList.toggle("open");if(s.classList.contains("open")){var q=document.getElementById("q");if(q)q.focus()}}</script>
+<script>
+(function(){
+  var tab="all", page=1, PER=18;
+  function num(x){var n=Number(x.id);return isNaN(n)?0:n}
+  function items(){
+    var a=allItems.slice().sort(function(p,q){return num(q)-num(p)});
+    if(tab==="movies")a=a.filter(function(x){return !isSeries(x.type)});
+    else if(tab==="series")a=a.filter(function(x){return isSeries(x.type)});
+    else if(tab==="eps")a=a.filter(function(x){return isSeries(x.type)&&x.episodes&&x.episodes.length});
+    return a;
+  }
+  function pager(total){
+    var n=Math.max(1,Math.ceil(total/PER)), box=document.getElementById("nhPager");
+    if(n<2){box.innerHTML="";return}
+    var set={1:1,2:1}; set[n]=1; set[page]=1; set[page-1]=1; set[page+1]=1;
+    var out="", last=0;
+    for(var p=1;p<=n;p++){ if(!set[p])continue;
+      if(last&&p-last>1)out+="<span>…</span>";
+      out+='<button type="button" class="'+(p===page?"on":"")+'" onclick="nhPage('+p+')">'+p+'</button>'; last=p; }
+    if(page<n)out+='<button type="button" aria-label="التالي" onclick="nhPage('+(page+1)+')">&raquo;</button>';
+    box.innerHTML=out;
+  }
+  window.renderNewHome=function(){
+    if(!allItems.length)return;
+    var all=allItems.slice().sort(function(p,q){return num(q)-num(p)});
+    var top=all.slice(0,40).sort(function(a,b){return (+b.rating||0)-(+a.rating||0)}).slice(0,10);
+    document.getElementById("featRow").innerHTML=top.map(card).join("");
+    var list=items(), max=Math.max(1,Math.ceil(list.length/PER)); if(page>max)page=max;
+    document.getElementById("newGrid").innerHTML=list.slice((page-1)*PER,page*PER).map(card).join("")||'<p class="muted" style="grid-column:1/-1;text-align:center">لا توجد أعمال في هذا القسم بعد.</p>';
+    pager(list.length);
+  };
+  window.nhTab=function(t){tab=t;page=1;
+    document.querySelectorAll("#nhTabs .nh-tab").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)});
+    renderNewHome()};
+  window.nhPage=function(p){page=p;renderNewHome();var t=document.getElementById("nhTabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
+  window.nhNext=function(){var r=document.getElementById("featRow");if(r)r.scrollBy({left:-r.clientWidth*.8,behavior:"smooth"})};
+  var h=document.getElementById("homePage");
+  Array.prototype.forEach.call(h.children,function(el){if(el.id!=="newHome"&&el.id!=="favoritesSection"&&el.id!=="historySection")el.classList.add("old-home")});
+  renderNewHome();
+})();
+</script>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -644,6 +732,7 @@ function showById(id) {
 
 const PAGE = 18, limits = {};
 function renderAll() {
+  if (typeof renderNewHome === "function") { try { renderNewHome(); } catch (e) {} }
   const q = document.getElementById("q").value.trim().toLowerCase();
   const f = { cat: fCat.value, year: fYear.value, rate: Number(fRate.value) || 0, sort: fSort.value };
   const filtering = !!(q || f.cat || f.year || f.rate);

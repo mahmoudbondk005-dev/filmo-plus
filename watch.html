@@ -145,6 +145,23 @@ footer{background:#0b0e15;border-top:1px solid var(--line)}
 .detail-actions{grid-column:auto}
 .ep-servers{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ===== هيدر جديد: شريط ذهبي بشعار + تصفح الأقسام + بحث ===== */
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
+header{background:var(--gold)!important;border-bottom:0!important;box-shadow:0 6px 22px #0006!important}
+nav .topbar{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+header .logo{color:#111!important;text-shadow:none!important;font-size:inherit!important;gap:8px!important}
+header .logo-mark{border-color:#111!important;box-shadow:none!important;width:36px!important;height:30px!important}
+header .logo-mark:before{background:#111!important;box-shadow:0 6px 0 #111,0 12px 0 #111!important;height:2px!important}
+header .logo-mark:after{border-left-color:#111!important}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.logo-txt b{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.logo-txt small{font-size:11px;font-weight:700;opacity:.8}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:0;border-radius:12px;background:#11141c;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nav-search{width:42px;height:42px;border:0;border-radius:12px;background:#11141c;color:var(--gold);font-size:22px;cursor:pointer}
+header .menu-toggle{display:none!important}
+header nav{padding:8px 14px 8px!important}
+.search{display:none!important}.search.open{display:flex!important}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -442,9 +459,9 @@ footer{background:#0b0e15;border-top:1px solid var(--line)}
 <header>
 <nav>
   <div class="topbar">
-    <button class="menu-toggle" type="button" aria-label="القائمة" onclick="toggleMenu()">☰</button>
-    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span>سيما سيما</span></div>
-    <div></div>
+    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span class="logo-txt"><b>سيما سيما</b><small>مشاهدة أفلام ومسلسلات</small></span></div>
+    <button class="nav-pill" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()">تصفح الأقسام <span aria-hidden="true">&#8964;</span></button>
+    <button class="nav-search" type="button" aria-label="بحث" onclick="toggleSearch()">&#8981;</button>
   </div>
   <div class="search"><input id="q" type="search" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="search()" autocomplete="off"><button type="button" aria-label="بحث" onclick="search()">⌕</button></div>
   <div id="menuPanel" class="menu-panel">
@@ -536,6 +553,7 @@ footer{background:#0b0e15;border-top:1px solid var(--line)}
 <nav class="foot-links" aria-label="روابط الموقع"><a href="/privacy">سياسة الخصوصية</a><a href="/dmca">حقوق الملكية DMCA</a><a href="/terms">الشروط</a><a href="/contact">التواصل والطلبات</a></nav>
 <p class="foot-copy">جميع الحقوق محفوظة © 2026 سيما سيما</p>
 </footer>
+<script>function toggleSearch(){var s=document.querySelector(".search");if(!s)return;s.classList.toggle("open");if(s.classList.contains("open")){var q=document.getElementById("q");if(q)q.focus()}}</script>
 <div id="toast" class="toast"></div>
 
 <script>
