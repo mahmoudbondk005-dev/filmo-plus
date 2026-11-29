@@ -261,7 +261,9 @@ async function getEntriesCached(ctx) {
   const key = new Request(SITE + "/__cache/sitemap-entries");
   const hit = await cache.match(key);
   if (hit) { try { return await hit.json(); } catch (e) {} }
-  const list = buildEntries(await getAllRows());
+  const allRows = await getAllRows();
+  const list = buildEntries(allRows);
+  try { const cnt = {}; for (const r of allRows) { const n = String(r && r.category || "").trim(); if (n && r.title) (cnt[n] = cnt[n] || 0, cnt[n]++); } for (const n in cnt) if (cnt[n] >= MIN_CATEGORY_ITEMS) list.push({ p: categoryPath(n), lm: "" }); } catch (e) {}
   const res = new Response(JSON.stringify(list), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
   if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res)); else await cache.put(key, res);
   return list;
@@ -446,6 +448,58 @@ function cacheAndReturn(ctx, request, res) {
   if (request.method === "GET" && ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(request, res.clone()));
   return res;
 }
+
+// ===== صفحات التصنيفات: /category/<slug> (روابط حقيقية + عنوان ووصف خاص + ItemList) =====
+const MIN_CATEGORY_ITEMS = 3;   // لا نُنشئ صفحة تصنيف بمحتوى ضعيف (أقل من 3 أعمال)
+const CATEGORY_PAGE_LIMIT = 120;
+function categoryPath(name) { return "/category/" + encodeURIComponent(slugify(name)); }
+async function getCategoriesCached(ctx) {
+  const cache = caches.default;
+  const key = new Request(SITE + "/__cache/categories");
+  const hit = await cache.match(key);
+  if (hit) { try { return await hit.json(); } catch (e) {} }
+  const rows = await getAllRows();
+  const map = {};
+  for (const r of rows) {
+    if (!r || !r.title || !r.category) continue;
+    const name = String(r.category).trim();
+    if (!name) continue;
+    const c = map[slugify(name)] || (map[slugify(name)] = { name, count: 0, items: [] });
+    c.count++;
+    if (c.items.length < CATEGORY_PAGE_LIMIT) c.items.push({ Id: r.Id ?? r.id, title: r.title, category: r.category });
+  }
+  const list = Object.entries(map).filter(([, c]) => c.count >= MIN_CATEGORY_ITEMS).map(([slug, c]) => ({ slug, ...c }));
+  const res = new Response(JSON.stringify(list), { headers: { "content-type": "application/json", "cache-control": "max-age=600" } });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
+  return list;
+}
+function categoryNavHtml(cats) {
+  if (!cats || !cats.length) return "";
+  const links = cats.map(c => `<a href="${esc(categoryPath(c.name))}" style="color:#f5f5f5;text-decoration:none;border:1px solid #202633;background:#141821;border-radius:10px;padding:6px 12px;font-size:14px">${esc(c.name)}</a>`).join("");
+  return `<section id="ssr-cats" style="margin:28px 0"><h2 style="font-size:20px;margin:0 0 12px">تصفح حسب التصنيف</h2><nav aria-label="التصنيفات" style="display:flex;flex-wrap:wrap;gap:8px">${links}</nav></section>`;
+}
+function categoryPageHtml(html, cat, cats) {
+  const url = SITE + categoryPath(cat.name);
+  const title = `${cat.name} | مشاهدة أحدث ${cat.name} اون لاين - سيما سيما`;
+  const desc = trimText(`تصفح قائمة ${cat.name} على سيما سيما: ${cat.count} عمل بالتفاصيل والقصة وروابط المشاهدة، مع تحديث مستمر بالجديد.`, 160);
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: cat.name, url, inLanguage: "ar",
+    isPartOf: { "@type": "WebSite", name: "سيما سيما", url: SITE + "/" },
+    mainEntity: { "@type": "ItemList", numberOfItems: cat.count, itemListElement: cat.items.slice(0, 50).map((r, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + itemPath(r), name: r.title })) } };
+  const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE + "/" },
+    { "@type": "ListItem", position: 2, name: cat.name, item: url } ] };
+  const links = cat.items.map(r => `<a href="${esc(itemPath(r))}" style="color:#ffb000;text-decoration:none;border:1px solid #202633;border-radius:10px;padding:6px 12px;font-size:14px">${esc(r.title)}</a>`).join("");
+  const section = `<section id="ssr-category" style="margin:24px 0"><h1 style="font-size:24px;margin:0 0 8px">${esc(cat.name)}</h1><p style="margin:0 0 14px;color:#c8ccd6">${esc(desc)}</p><nav aria-label="${esc(cat.name)}" style="display:flex;flex-wrap:wrap;gap:8px">${links}</nav></section>` + categoryNavHtml(cats.filter(c => c.slug !== cat.slug));
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
+    .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${esc(url)}">`)
+    .replace(/<meta property="og:title"[^>]*>/, () => `<meta property="og:title" content="${esc(title)}">`)
+    .replace(/<meta property="og:url"[^>]*>/, () => `<meta property="og:url" content="${esc(url)}">`)
+    .replace(/<script type="application\/ld\+json" id="ld-site">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(ld)}</script><script type="application/ld+json">${JSON.stringify(bc)}</script>`);
+  return out.replace("</main>", () => section + "</main>");
+}
+
 const HTML_OK = { "content-type": "text/html; charset=UTF-8", "cache-control": "public, max-age=300" };
 
 export default {
@@ -471,11 +525,29 @@ export default {
         if (!asset || asset.status !== 200) return asset;
         try {
           const rows = await getLatest(HOME_LATEST);
-          const list = homeListHtml(rows);
+          let cats = []; try { cats = await getCategoriesCached(ctx); } catch (e) {}
+          const list = homeListHtml(rows) + categoryNavHtml(cats);
           if (!list) return asset;
           const html = (await asset.clone().text()).replace("</main>", () => list + "</main>");
           return cacheAndReturn(ctx, request, new Response(html, { status: 200, headers: HTML_OK }));
         } catch (e) { return asset; }
+      }
+
+      // صفحات التصنيفات
+      const catMatch = isGet && p.match(/^\/category\/([^/]+)\/?$/i);
+      if (catMatch) {
+        const hit = await caches.default.match(request);
+        if (hit) return hit;
+        let slug;
+        try { slug = slugify(decodeURIComponent(catMatch[1])); } catch (e) { return notFound(env, url, request); }
+        let cats;
+        try { cats = await getCategoriesCached(ctx); } catch (e) { return unavailable(env, url, request, ["/index.html"]); }
+        const cat = cats.find(c => c.slug === slug);
+        if (!cat) return notFound(env, url, request);
+        if (p.replace(/\/$/, "") !== categoryPath(cat.name)) return redirect301(categoryPath(cat.name));
+        const page = await loadHtml(env, url, request, ["/index.html"]);
+        if (!page) return env.ASSETS.fetch(request);
+        return cacheAndReturn(ctx, request, new Response(categoryPageHtml(await page.text(), cat, cats), { status: 200, headers: HTML_OK }));
       }
 
       const cacheable = isGet && /^\/(movie|series)\//i.test(p);

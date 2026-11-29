@@ -146,6 +146,76 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
 /* حجز مساحة البوستر لمنع قفز الصفحة (CLS): بوسترات TMDB نسبتها 2:3 */
 .detail-poster{aspect-ratio:2/3;background:#0f1622;border-radius:12px;overflow:hidden}
 .detail-poster>#dimg{height:100%!important;margin:0!important;object-fit:cover}
+
+/* ===== تحديث التصميم: ترتيب أنظف بنفس الألوان (ذهبي #ffb000 / خلفية #090b10 / كروت #141821) ===== */
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
+body{background:radial-gradient(900px 380px at 85% -80px,#ffb00012,transparent 70%),var(--bg);line-height:1.6}
+header{background:rgba(9,11,16,.94);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #ffb00022,0 10px 30px #0005}
+.search{background:var(--card);border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #ffb00022}
+.menu-panel{background:var(--card);border-color:var(--line)}
+.menu-panel a{transition:background .15s,color .15s}
+.menu-panel a:hover{background:#ffb00014;color:var(--gold)}
+.hero{position:relative;overflow:hidden;margin:22px 0 10px;padding:44px 34px;min-height:240px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,#171d2b 0%,#10141d 55%,#2a1e05 130%);display:flex;flex-direction:column;justify-content:center}
+.hero::before{content:"";position:absolute;inset:auto auto -90px -70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#ffb00033,transparent 70%);pointer-events:none}
+.hero h1{position:relative;font-size:34px;line-height:1.35;margin:0 0 10px}
+.hero p{position:relative;margin:0 0 6px;max-width:520px}
+.hero .btn{position:relative;align-self:flex-start;border-radius:999px;padding:12px 26px;box-shadow:0 8px 22px #ffb00033;transition:transform .15s,box-shadow .15s}
+.hero .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #ffb00044}
+main>section{margin:38px 0}
+.head{padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.head h2{font-size:21px;position:relative}
+.head h2::after{content:"";position:absolute;right:0;bottom:-12px;width:46px;height:3px;border-radius:3px;background:var(--gold)}
+.grid{gap:16px}
+.card{border-radius:14px;box-shadow:0 6px 18px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{border-color:#ffb00066;box-shadow:0 12px 28px #0007,0 0 0 1px #ffb00033}
+.card .poster{border-radius:0}
+.poster-rating{background:rgba(9,11,16,.88);border-color:#ffb00044;color:var(--gold)}
+.grid.rowmode{padding:4px 2px 12px}
+footer{margin-top:60px;padding:34px 18px;background:#0b0e15;border-top:1px solid var(--line)}
+footer a{color:#c8ccd4;transition:color .15s}
+footer a:hover{color:var(--gold)}
+@media (max-width:720px){
+.hero{padding:26px 20px;min-height:190px;border-radius:16px;text-align:right}
+.hero h1{font-size:24px}
+.hero .btn{padding:11px 22px}
+main>section{margin:28px 0}
+.head h2{font-size:18px}
+.grid{gap:11px}
+}
+@media (hover:none){.card:hover{box-shadow:0 6px 18px #0004;border-color:var(--line)}.hero .btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card,.hero .btn,.search{transition:none}}
+
+/* ===== شكل الكروت والتصفح (أسلوب شائع في مواقع الأفلام بتصميمنا) ===== */
+.qnav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.qnav::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#dfe3eb;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.qchip:hover,.qchip.on{background:var(--gold);border-color:var(--gold);color:#111}
+.card-link{position:relative}
+.card .body{position:absolute;right:0;left:0;bottom:0;padding:34px 8px 10px;background:linear-gradient(180deg,transparent,rgba(5,7,11,.92) 60%);text-align:center;pointer-events:none}
+.card .body h3{margin:0;font-size:13px;line-height:1.5;font-weight:800;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .body .meta{margin-top:2px;font-size:11px;color:#c8ccd4}
+.poster::after{background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%)}
+.poster-rating{top:8px;right:8px;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%;border:2px solid var(--gold);font-size:12px}
+.poster-rating .st{display:none}
+.poster-type{position:absolute;top:10px;left:8px;z-index:3;padding:3px 10px;border-radius:999px;background:var(--gold);color:#111;font-size:11px;font-weight:900}
+.poster-watermark{display:none}
+.fav-btn{position:absolute;top:50px;right:8px;z-index:4;width:34px;height:34px;border-radius:50%;border:2px solid #ffffff55;background:rgba(9,11,16,.7);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fav-btn.on{color:#ff4d5e;border-color:#ff4d5e}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
+.foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;text-decoration:none}
+.foot-copy{margin:0;color:#8f95a1;font-size:13px}
+.to-top{position:fixed;left:14px;bottom:18px;z-index:30;width:44px;height:44px;border:0;border-radius:12px;background:var(--gold);color:#111;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0007;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (max-width:720px){
+.grid{grid-template-columns:repeat(3,1fr);gap:9px}
+.card .body{padding:28px 6px 8px}
+.card .body h3{font-size:11.5px}
+.poster-rating{width:30px;height:30px;font-size:10.5px}
+.fav-btn{top:44px;width:28px;height:28px;font-size:14px}
+.poster-type{font-size:10px;padding:2px 8px}
+.grid.rowmode .card{flex-basis:112px}
+}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -191,6 +261,14 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
     <p>تصفح الأفلام والمسلسلات العربية والأجنبية بسهولة، وابحث عن اللي نفسك فيه.</p>
     <a class="btn" href="#ar-movies">ابدأ المشاهدة</a>
   </div>
+
+  <nav class="qnav" aria-label="تصفح سريع">
+    <a class="qchip on" href="#latest">جديد سيما سيما</a>
+    <a class="qchip" href="#ar-movies">أفلام عربي</a>
+    <a class="qchip" href="#en-movies">أفلام أجنبي</a>
+    <a class="qchip" href="#ar-series">مسلسلات عربي</a>
+    <a class="qchip" href="#en-series">مسلسلات أجنبي</a>
+  </nav>
 
   <section id="favoritesSection" style="display:none">
     <div class="head"><h2><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9c-1.3-3.2.7-6.5 4-6.5 2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.3 0 5.3 3.3 4 6.5-2 4.6-9 9-9 9z"/></svg></span><span>المفضلة</span></h2><span class="muted" id="count-fav"></span></div>
@@ -262,7 +340,12 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
 </div>
 
 
-<footer>سيما سيما © 2026 | <a href="/privacy" style="color:#aaa">الخصوصية</a> · <a href="/terms" style="color:#aaa">الشروط</a> · <a href="/dmca" style="color:#aaa">حقوق الملكية</a> · <a href="/contact" style="color:#aaa">تواصل معنا</a></footer>
+<footer>
+<nav class="foot-links" aria-label="روابط الموقع"><a href="/privacy">سياسة الخصوصية</a><a href="/dmca">حقوق الملكية DMCA</a><a href="/terms">الشروط</a><a href="/contact">التواصل والطلبات</a></nav>
+<p class="foot-copy">جميع الحقوق محفوظة © 2026 سيما سيما</p>
+</footer>
+<button type="button" id="toTop" class="to-top" aria-label="للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>(function(){var b=document.getElementById("toTop");if(!b)return;addEventListener("scroll",function(){b.classList.toggle("show",scrollY>600)},{passive:true})})();</script>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -548,7 +631,7 @@ function card(x) {
   const href = safe(prettyPath(x));
   return '<div class="card" data-id="' + id + '">' +
     '<a class="card-link" href="' + href + '" aria-label="' + safe(x.name) + '" onclick="cacheMovieForNavigation(' + id + ')">' +
-    '<div class="poster"><img src="' + poster + '" width="200" height="300" alt="' + safe(x.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER"><span class="poster-rating"><svg viewBox="0 0 24 24" width="12" height="12" class="st" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg> ' + safe(x.rating) + '</span><span class="poster-watermark">سيما سيما</span></div>' +
+    '<div class="poster"><img src="' + poster + '" width="200" height="300" alt="' + safe(x.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER"><span class="poster-rating"><svg viewBox="0 0 24 24" width="12" height="12" class="st" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg> ' + safe(x.rating) + '</span><span class="poster-type">' + safe(x.type) + '</span><span class="poster-watermark">سيما سيما</span></div>' +
     '<div class="body"><h3>' + safe(x.name) + '</h3><div class="meta">' + safe(x.type) + ' • ' + safe(x.year) + '</div></div></a>' +
     '<button type="button" class="fav-btn' + favClass + '" onclick="toggleFav(this.closest(\'.card\').dataset.id,event)" title="مفضلة" aria-label="مفضلة">' + heart + '</button>' +
     '</div>';
