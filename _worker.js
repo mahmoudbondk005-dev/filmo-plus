@@ -590,7 +590,7 @@ export default {
         const row = await getMovie(id);
         if (row === null) return notFound(env, url, request);
         // قاعدة البيانات غير متاحة مؤقتًا: 503 (الزاحف يعيد المحاولة) بدل صفحة 200 عامة بلا SEO
-        if (row === undefined) return unavailable(env, url, request, ["/movie.html", "/movie", "/index.html"]);
+        if (row === undefined) return unavailable(env, url, request, ["/watch.html", "/watch", "/index.html"]);
         if (row.title) {
           const canon = itemPath(row);
           let same = false;
@@ -598,7 +598,8 @@ export default {
           if (!same) return redirect301(canon);
         }
         // الرابط الجميل يعرض صفحة الفيلم الحقيقية (movie.html) بنفس الـ SEO
-        const page = await loadHtml(env, url, request, ["/movie.html", "/movie"]);
+        const mergedWatch = true;
+    const page = await loadHtml(env, url, request, mergedWatch ? ["/watch.html", "/watch"] : ["/movie.html", "/movie"]);
         const asset = page || await loadHtml(env, url, request, ["/index.html", "/"]);
         if (!asset) return env.ASSETS.fetch(request);
         const related = await getRelated(row);
@@ -606,6 +607,7 @@ export default {
         if (page) {
           const fix = '<script>window.__MOVIE_ID__=' + JSON.stringify(String(row.Id ?? row.id)) + ';</script>';
           html = html.replace(/<head[^>]*>/i, mm => mm + fix);
+      if (mergedWatch) html = html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index,follow">');
         }
         return cacheAndReturn(ctx, request, new Response(html, { status: 200, headers: HTML_OK }));
       }
@@ -621,7 +623,7 @@ export default {
       return env.ASSETS.fetch(request);
     } catch (e) {
       if (/^\/(movie|series)\//i.test(url.pathname)) {
-        try { return await unavailable(env, url, request, ["/movie.html", "/index.html"]); } catch (e2) {}
+        try { return await unavailable(env, url, request, ["/watch.html", "/index.html"]); } catch (e2) {}
       }
       return env.ASSETS.fetch(request);
     }

@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://axvibvssjizkrfdqlyow.supabase.co" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 
 <title>تفاصيل الفيلم | سيما سيما</title>
 <meta name="description" content="سيما سيما منصة لمشاهدة الأفلام والمسلسلات العربية والأجنبية.">
@@ -203,6 +203,64 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 .eps-btn:hover{border-color:var(--gold);color:var(--gold)}
 .eps-btn.active{background:var(--gold);border-color:var(--gold);color:#111}
 @media (min-width:720px){#serverBox .download-list{grid-template-columns:repeat(3,1fr)}.eps-row{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== صفحة الفيلم المدمجة: تفاصيل + مشاهدة في صفحة واحدة ===== */
+.dtags{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.tag{padding:9px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dfe3eb;font-size:15px}
+.page-watch #details.is-movie{display:flex!important;flex-direction:column}
+.is-movie .detail{display:block!important;order:1!important}
+.is-movie .detail-poster{width:min(62%,280px);height:auto;aspect-ratio:2/3;margin:6px auto 20px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.is-movie .detail-poster .poster-rating,.is-movie .detail-poster .poster-watermark,.is-movie .detail-actions{display:none!important}
+.page-watch #details.is-movie>#serverBox{order:2!important}
+.page-watch #details.is-movie>#playerWrap{order:3!important}
+.page-watch #details.is-movie>#downloadWatchBox{order:4!important}
+.page-watch #details.is-movie:not(.is-series)>#episodesBox{display:none!important}
+.page-watch #details.is-movie>#related{order:6!important}
+.page-watch #details.is-movie>#epInfo{order:5!important}
+.pl-start{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;border:0;background:#000 center/cover no-repeat;cursor:pointer}
+.pl-btn{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--gold);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .15s}
+.pl-start:hover .pl-btn{transform:scale(1.07)}
+
+:root{--gold:#ffb000;--bg:#090b10;--card:#141821;--card2:#1a2030;--line:#202633}
+/* ===== هيدر مركزي: شريط ذهبي، الشعار في النص، زر الأقسام شمال وزر البحث يمين ===== */
+header{background:#090b10!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;box-shadow:none!important}
+header nav{padding:8px 14px!important;gap:8px!important}
+nav .topbar{display:grid!important;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;min-height:66px}
+.hb{width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#f5f5f5;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
+.hb:hover{border-color:var(--gold);color:var(--gold)}
+.hb-more{background:transparent;border-color:transparent}
+header .logo{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;line-height:1.1;cursor:pointer}
+.logo-en{font-family:"Alfa Slab One","Rockwell","Georgia",serif;font-size:30px;line-height:1.1;color:var(--gold);letter-spacing:.3px}
+.logo-ar{margin-top:3px;font-size:14px;font-weight:600;color:#c8ccd6}
+.search{display:none!important}
+.search.open{display:flex!important}
+@media (max-width:380px){.logo-en{font-size:26px}.logo-ar{font-size:13px}}
+.hb-more .i-x{display:none}
+
+/* ===== ترتيب صفحة المشاهدة: سيرفرات ← مشغّل ← تحميل ← حلقات ===== */
+.page-watch #details.is-movie>#watchBack{order:0!important}
+.page-watch #details.is-movie>#serverBox{order:2!important}
+.page-watch #details.is-movie>#epServers{order:3!important}
+.page-watch #details.is-movie>#epNav{order:4!important}
+.page-watch #details.is-movie>#playerWrap{order:5!important}
+.page-watch #details.is-movie>#nextEp{order:6!important}
+.page-watch #details.is-movie>#downloadWatchBox{order:7!important}
+.page-watch #details.is-series>#episodesBox{display:block!important;visibility:visible!important;order:8!important;margin-top:26px}
+.page-watch #details.is-movie>#epInfo{order:9!important}
+.page-watch #details.is-movie>#related{order:10!important}
+/* قائمة الحلقات: صفوف بسيطة بأيقونة تشغيل */
+#episodesBox h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:22px;font-weight:700;color:#fff}
+#episodesBox h3::before{content:"";width:34px;height:34px;flex:0 0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M8 3l4 4 4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+#episodesBox .ep-list,#episodesBox .season-eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#episodesBox .ep-card{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;aspect-ratio:auto;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:#fff;font-size:17px;font-weight:700;text-decoration:none;text-align:right;white-space:normal}
+#episodesBox .ep-card::before{content:"";width:46px;height:46px;flex:0 0 auto;border-radius:10px;background:#2a3350 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat}
+#episodesBox .ep-card img,#episodesBox .ep-card .ep-year{display:none!important}
+#episodesBox .ep-card .ep-badge{position:static;display:block;padding:0;background:none;color:inherit;font-size:inherit;font-weight:inherit;line-height:1.4}
+#episodesBox .ep-card:hover{border-color:var(--gold)}
+#episodesBox .ep-card.active{background:var(--gold);border-color:var(--gold);color:#111}
+#episodesBox .ep-card.active::before{background-color:rgba(0,0,0,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
+#episodesBox .ep-card.done{opacity:.8}
+#episodesBox .ep-card.done::after{content:none}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -500,9 +558,9 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 <header>
 <nav>
   <div class="topbar">
-    <div class="logo" onclick="home()"><span class="logo-mark" aria-hidden="true"></span><span class="logo-txt"><b>سيما سيما</b><small>مشاهدة أفلام ومسلسلات</small></span></div>
-    <button class="nav-pill" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()">تصفح الأقسام <span aria-hidden="true">&#8964;</span></button>
-    <button class="nav-search" type="button" aria-label="بحث" onclick="toggleSearch()">&#8981;</button>
+    <button class="hb hb-more" type="button" aria-label="بحث" onclick="toggleSearch()"><svg class="i-dots" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button>
+    <div class="logo" onclick="home()" role="link" tabindex="0"><span class="logo-en">Cima Cima</span><span class="logo-ar">مشاهدة أفلام ومسلسلات</span></div>
+    <button class="hb hb-menu" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   </div>
   <div class="search"><input id="q" type="search" aria-label="بحث" placeholder="ابحث عن فيلم أو مسلسل..." oninput="search()" autocomplete="off"><button type="button" aria-label="بحث" onclick="search()">⌕</button></div>
   <div id="menuPanel" class="menu-panel">
@@ -566,6 +624,7 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
       <nav id="crumbs" class="crumbs" aria-label="مسار التنقل"></nav>
 <h1 id="dtitle"></h1>
       <div id="dmeta" class="muted"></div>
+<div id="dtags" class="dtags"></div>
       <h2 class="story-h">قصة العرض</h2>
 <p id="ddesc"></p>
       <div class="detail-actions">
@@ -1082,7 +1141,7 @@ function show(x, pushRoute = true) {
   document.getElementById("dimg").src = x.img || PLACEHOLDER;
   document.getElementById("dtitle").textContent = x.name;
   document.getElementById("dimg").alt = x.name;
-  (function(){ var b = []; if (x.rating) b.push('<span class="bdg bdg-rate">IMDb <b>' + safe(x.rating) + '</b> ★</span>'); if (x.type) b.push('<span class="bdg">' + safe(x.type) + '</span>'); if (x.year) b.push('<span class="bdg">' + safe(x.year) + '</span>'); if (x.duration) b.push('<span class="bdg">' + safe(x.duration) + '</span>'); document.getElementById("dmeta").innerHTML = b.join(""); var cr = document.getElementById("crumbs"); if (cr) cr.innerHTML = '<a href="/">الرئيسية</a><i>›</i><span>' + safe(x.type) + '</span><i>›</i><span>' + safe(x.name) + '</span>'; })(); document.getElementById("dRating").textContent = "⭐ " + x.rating;
+  (function(){ var b = []; if (x.rating) b.push('<span class="bdg bdg-rate">IMDb <b>' + safe(x.rating) + '</b> ★</span>'); var tg = document.getElementById("dtags"); if (tg) tg.innerHTML = x.type ? '<span class="tag">' + safe(x.type) + '</span>' : ""; if (x.year) b.push('<span class="bdg">' + safe(x.year) + '</span>'); if (x.duration) b.push('<span class="bdg">' + safe(x.duration) + '</span>'); document.getElementById("dmeta").innerHTML = b.join(""); var cr = document.getElementById("crumbs"); if (cr) cr.innerHTML = '<a href="/">الرئيسية</a><i>›</i><span>' + safe(x.type) + '</span><i>›</i><span>' + safe(x.name) + '</span>'; })(); document.getElementById("dRating").textContent = "⭐ " + x.rating;
   document.getElementById("ddesc").textContent = x.desc || "لا يوجد وصف متاح.";
   window.currentMovie = x;
   document.title = x.name + " | سيما سيما";
@@ -1687,13 +1746,9 @@ show = function(x, pushRoute){
         const autoEp = isSeries(x.type) && ((x.seasonsEnabled && x.seasons.length) || (x.episodes && x.episodes.length));
         if (autoEp) {
           // مسلسل: نعرض الروابط العامة أولًا، ثم watch() يفتح الحلقة ويعرض روابط تحميلها (بدون ما تُمسح)
-          renderWatchDownloads();
-          watch();
-        } else {
-          watch();
-          renderWatchDownloads();
+          renderWatchDownloads(); if (!/^\/series\/[^/]+~[^/]+\/?$/i.test(location.pathname)) watch(); } else { watch(); renderWatchDownloads();
           if(Array.isArray(x.watchServers) && x.watchServers.length){
-            setTimeout(function(){ playWatchServer(0); }, 80);
+            if (/^\/watch/i.test(location.pathname)) setTimeout(function(){ playWatchServer(0); }, 80);
           }
         }
       }
@@ -1723,6 +1778,31 @@ window.removeEventListener("popstate", _oldRestoreRoute);
 window.addEventListener("popstate", restoreRoute);
 
 loadMovies();
+</script>
+<script>
+(function(){
+  var prev=show;
+  show=function(x,p){
+    prev(x,p);
+    if(!x)return;
+    var d=document.getElementById("details"), series=isSeries(x.type);
+    d.classList.add("is-movie"); d.classList.toggle("is-series",series);
+    var home=!series||/^\/series\/[^/]+~[^/]+\/?$/i.test(location.pathname);
+    var wb=document.getElementById("watchBack"); if(wb)wb.style.display=home?"none":"";
+    var h3=document.querySelector("#episodesBox h3"); if(h3&&series)h3.textContent="حلقات "+x.name;
+    if(!home)return;
+    setTimeout(function(){
+      var pw=document.getElementById("playerWrap"), pi=document.getElementById("playerInner");
+      if(!pw||!pi||pw.classList.contains("active"))return;
+      var has=series?((x.episodes&&x.episodes.length)||(x.seasonsEnabled&&x.seasons&&x.seasons.length)):((Array.isArray(x.watchServers)&&x.watchServers.length)||x.movie_url);
+      if(!has)return;
+      pw.classList.add("active");
+      pi.innerHTML='<button type="button" class="pl-start" aria-label="تشغيل" onclick="plStart()"><span class="pl-btn"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>';
+      if(x.img)pi.firstChild.style.backgroundImage='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("'+String(x.img).replace(/"/g,"%22")+'")';
+    },300);
+  };
+  window.plStart=function(){var x=window.currentMovie;if(!x)return;if(isSeries(x.type)){watch();return}if(Array.isArray(x.watchServers)&&x.watchServers.length)playWatchServer(0);else playUrl(x.movie_url)};
+})();
 </script>
 <script>
 /* Ads: ad on "next episode" (max once / 4 min), shared cooldown with server ads */
