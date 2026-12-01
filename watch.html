@@ -261,6 +261,14 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 #episodesBox .ep-card.active::before{background-color:rgba(0,0,0,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
 #episodesBox .ep-card.done{opacity:.8}
 #episodesBox .ep-card.done::after{content:none}
+
+/* ===== إظهار بيانات الفيلم في صفحة المشاهدة (كانت مخفية بقواعد قديمة) ===== */
+.page-watch #details.is-movie .detail-poster{display:block!important}
+.page-watch #details.is-movie #dmeta{display:flex!important}
+.page-watch #details.is-movie .detail p{display:block!important}
+.page-watch #bcNav{display:none!important}
+
+.page-watch #details.is-movie:not(.is-series)>#epInfo{display:none!important}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -917,8 +925,7 @@ async function loadMovies() {
     allItems = rows.map(normalize);
     fillYears();
     renderAll();
-    setupBanner();
-    if (!window.currentMovie) restoreRoute();
+    setupBanner(); if (window.currentMovie) { try { renderRelated(window.currentMovie); } catch (e) {} } if (!window.currentMovie) restoreRoute();
   } catch (error) {
     console.error(error);
     CATEGORIES.forEach(c => {
