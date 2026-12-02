@@ -310,6 +310,28 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .page-watch #related #grid-related .card{flex:none;width:auto;max-width:none}
 @media (min-width:720px){.page-watch #related #grid-related{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){.page-watch #related #grid-related{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ===== المسلسلات: قائمة الحلقات كصفوف + إخفاء صندوق التفاصيل ===== */
+.page-watch #details.is-movie>#epInfo{display:none!important}
+.page-watch #episodesBox .ep-list,.page-watch #episodesBox .season-eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.page-watch #episodesBox .ep-btn.ep-card{display:flex!important;align-items:center;gap:14px;width:auto!important;min-width:0!important;height:auto!important;min-height:68px!important;aspect-ratio:auto!important;padding:10px 12px!important;overflow:visible!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card2);color:#fff;font-size:17px!important;font-weight:700;text-align:right;white-space:normal!important;justify-content:flex-start!important}
+.page-watch #episodesBox .ep-btn.ep-card.active{background:var(--gold);border-color:var(--gold)!important;color:#111}
+.page-watch #episodesBox .ep-btn.ep-card .ep-badge{position:static!important;display:block;padding:0!important;background:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit;line-height:1.4;transform:none!important}
+.page-watch #episodesBox .ep-btn.ep-card img,.page-watch #episodesBox .ep-btn.ep-card .ep-year{display:none!important}
+
+/* قائمة الحلقات: أعمدة وأيقونة التشغيل (بأولوية أعلى من القواعد القديمة) */
+.page-watch #episodesBox #epList,.page-watch #episodesBox #seasonEpisodesList,.page-watch #episodesBox .season-eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.page-watch #episodesBox .ep-btn.ep-card::before{content:""!important;position:static!important;inset:auto!important;z-index:auto!important;display:block!important;flex:0 0 auto;width:46px!important;height:46px!important;border-radius:10px!important;background:#2a3350 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat!important}
+.page-watch #episodesBox .ep-btn.ep-card.active::before{background:rgba(0,0,0,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat!important}
+.page-watch #episodesBox .ep-btn.ep-card .ep-badge{background-image:none!important;box-shadow:none!important;border:0!important;z-index:auto!important;text-shadow:none!important}
+.page-watch #episodesBox .ep-btn.ep-card::after{display:none!important}
+
+/* أعمدة الحلقات واللون الدهبي للحلقة الحالية (أولوية أعلى) */
+.page-watch #details #episodesBox #epList:not(:has(#seasonTabs)),.page-watch #details #episodesBox #seasonEpisodesList{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media (min-width:720px){.page-watch #details #episodesBox #epList:not(:has(#seasonTabs)),.page-watch #details #episodesBox #seasonEpisodesList{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1000px){.page-watch #details #episodesBox #epList:not(:has(#seasonTabs)),.page-watch #details #episodesBox #seasonEpisodesList{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.page-watch #details #episodesBox .ep-btn.ep-card.active{background:var(--gold)!important;border-color:var(--gold)!important;color:#111!important}
+.page-watch #details #episodesBox .ep-btn.ep-card.active .ep-badge{color:#111!important}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -1838,7 +1860,7 @@ loadMovies();
     globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
   };
   function chip(icon,html){return '<span class="bdg"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[icon]+'</svg><span>'+html+'</span></span>'}
-  function buildTop(x,series){
+  function buildTop(x,series,isEp){
     var tm=x.tmdbMeta||{}, parts=[];
     parts.push(chip("clap",safe(x.name)));
     if(x.rating&&x.rating!=="—")parts.push('<span class="bdg bdg-rate"><span>IMDb <b>'+safe(x.rating)+'</b></span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/></svg></span>');
@@ -1847,7 +1869,7 @@ loadMovies();
     if(x.duration)parts.push(chip("timer",safe(x.duration)));
     if(tm.country)parts.push(chip("globe",safe(tm.country)));
     document.getElementById("dmeta").innerHTML=parts.join("");
-    var t=document.getElementById("dtitle"); if(t)t.textContent="مشاهدة "+(series?"مسلسل ":"فيلم ")+x.name+(x.year?" "+x.year:"");
+    var t=document.getElementById("dtitle"); if(t&&!isEp)t.textContent="مشاهدة "+(series?"مسلسل ":"فيلم ")+x.name+(x.year?" "+x.year:"");
     var kind=String(x.type||""), parent=kind.indexOf("أفلام")===0?"أفلام":(kind.indexOf("مسلسلات")===0?"مسلسلات":"");
     var cr=document.getElementById("crumbs");
     if(cr)cr.innerHTML='<a href="/">الرئيسية</a>'+(parent?'<i>›</i><span>'+parent+'</span>':'')+'<i>›</i><span>'+safe(kind)+'</span><i>›</i><span>'+safe(t?t.textContent:x.name)+'</span>';
@@ -1888,7 +1910,7 @@ loadMovies();
     playUrl(url); return true;
   }
   show=function(x,p){
-    if(/^\/(movie|series)\/[^/]+~[^/]+\/?$/i.test(location.pathname)&&!window.__noScroll){
+    if(/^\/(movie|series)\/[^/]+~[^/]+/i.test(location.pathname)&&!window.__noScroll){
       window.__noScroll=true; var si=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(){};
       setTimeout(function(){Element.prototype.scrollIntoView=si;window.__noScroll=false},1800);
     }
@@ -1897,10 +1919,10 @@ loadMovies();
     var d=document.getElementById("details"), series=isSeries(x.type);
     d.classList.add("is-movie"); d.classList.toggle("is-series",series);
     var home=!series||/^\/series\/[^/]+~[^/]+\/?$/i.test(location.pathname);
-    var wb=document.getElementById("watchBack"); if(wb)wb.style.display=home?"none":"";
+    var wb=document.getElementById("watchBack"); if(wb)wb.style.display="none";
     var h3=document.querySelector("#episodesBox h3"); if(h3&&series)h3.textContent="حلقات "+x.name;
+    buildTop(x,series,!home); backdrop(x); posterPlay(); castBox(x);
     if(!home)return;
-    buildTop(x,series); backdrop(x); posterPlay(); castBox(x);
     setTimeout(function(){
       var pw=document.getElementById("playerWrap"), pi=document.getElementById("playerInner");
       if(!pw||!pi||pw.classList.contains("active"))return;
