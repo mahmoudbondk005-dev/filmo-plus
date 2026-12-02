@@ -133,6 +133,7 @@ function breadcrumbJson(crumbs) {
 function hashId(v) { let h = 0; const t = String(v ?? ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
 // قسم نصي مرئي للزائر والزاحف معًا: فقرة تعريفية مبنية من بيانات العمل + أسئلة شائعة + روابط أعمال أخرى
 function aboutHtml(row, related) {
+  return ""; // أُزيل قسم "عن الفيلم" والأسئلة الشائعة (وبياناتها المنظمة FAQPage) بطلب صاحب الموقع
   const title = String(row.title || "").trim();
   if (!title) return "";
   const series = isSeries(row.category);

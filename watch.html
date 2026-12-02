@@ -304,6 +304,12 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .crumbs a,.crumbs i{flex:0 0 auto}
 .crumbs span{flex:0 0 auto}
 .crumbs span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* ربما يعجبك أيضاً: الأعمال تحت بعض بدل صف يتحرك جنب */
+.page-watch #related #grid-related{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;overflow:visible;scroll-snap-type:none;padding:0}
+.page-watch #related #grid-related .card{flex:none;width:auto;max-width:none}
+@media (min-width:720px){.page-watch #related #grid-related{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.page-watch #related #grid-related{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
