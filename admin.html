@@ -138,7 +138,7 @@ img,video,iframe{max-width:100%}
     <label>التصنيف</label><input id="tmdb_genres" placeholder="مثال: أكشن، دراما" readonly>
     <label>بلد الإنتاج</label><input id="tmdb_country" placeholder="مثال: الولايات المتحدة" readonly>
     <label>التصنيف العمري</label><input id="tmdb_certification" placeholder="مثال: +16" readonly>
-    <label>المخرج</label><input id="tmdb_director" placeholder="يُجلب تلقائيًا" readonly>
+    <label>تاريخ الإصدار (يحدد ترتيب العمل في الموقع)</label><input id="tmdb_release" type="date"> <label>المخرج</label><input id="tmdb_director" placeholder="يُجلب تلقائيًا" readonly>
     <label>الممثلون</label><textarea id="tmdb_cast" rows="2" placeholder="يُجلب تلقائيًا" readonly></textarea>
   </div>
 
@@ -359,7 +359,7 @@ async function searchTMDB() {
         id: r.id,
         title: type === "movie" ? (r.title || r.original_title || "") : (r.name || r.original_name || ""),
         year: (type === "movie" ? (r.release_date || "") : (r.first_air_date || "")).slice(0, 4) || "",
-        rating: r.vote_average ? Number(r.vote_average).toFixed(1) : "",
+        date: String(type === "movie" ? (r.release_date || "") : (r.first_air_date || "")).slice(0, 10), rating: r.vote_average ? Number(r.vote_average).toFixed(1) : "",
         poster: r.poster_path ? (TMDB_IMG + r.poster_path) : "",
         overview: r.overview || ""
       };
@@ -395,7 +395,7 @@ async function fillFromTMDB(index) {
   if (!item) return;
 
   document.getElementById("title").value = item.title || "";
-  document.getElementById("year").value = item.year || "";
+  document.getElementById("year").value = item.year || ""; document.getElementById("tmdb_release").value = item.date || "";
   document.getElementById("rating").value = item.rating || "";
   document.getElementById("poster_url").value = item.poster || "https://via.placeholder.com/500x750?text=Cima+Cima";
   document.getElementById("description").value = item.overview || "";
@@ -416,7 +416,7 @@ async function fillFromTMDB(index) {
       const res = await fetch(detailUrl);
       if (res.ok) {
         const d = await res.json();
-        if (d.overview) document.getElementById("description").value = d.overview;
+        if (d.overview) document.getElementById("description").value = d.overview; { const rd = String(d.release_date || d.first_air_date || "").slice(0, 10); if (rd) { document.getElementById("tmdb_release").value = rd; document.getElementById("year").value = rd.slice(0, 4); } }
         if (item.type === "movie" && d.runtime) {
           document.getElementById("duration").value = d.runtime + " دقيقة";
         } else if (item.type === "tv" && d.number_of_episodes) {
@@ -806,7 +806,7 @@ function getTMDBMetaFromForm() {
     genres: document.getElementById("tmdb_genres").value.trim(),
     country: document.getElementById("tmdb_country").value.trim(),
     certification: document.getElementById("tmdb_certification").value.trim(),
-    director: document.getElementById("tmdb_director").value.trim(),
+    director: document.getElementById("tmdb_director").value.trim(), releaseDate: (document.getElementById("tmdb_release").value || "").trim(),
     cast: tmdbCastData.length ? tmdbCastData : document.getElementById("tmdb_cast").value.split("،").map(x => ({name:x.trim(),photo:""})).filter(x => x.name)
   };
 }
@@ -875,7 +875,7 @@ function resetForm() {
   document.getElementById("year").value = "";
   document.getElementById("rating").value = "";
   document.getElementById("description").value = "";
-  document.getElementById("tmdb_genres").value = ""; document.getElementById("tmdb_country").value = ""; document.getElementById("tmdb_certification").value = ""; document.getElementById("tmdb_director").value = ""; document.getElementById("tmdb_cast").value = ""; tmdbCastData = [];
+  document.getElementById("tmdb_genres").value = ""; document.getElementById("tmdb_country").value = ""; document.getElementById("tmdb_certification").value = ""; document.getElementById("tmdb_release").value = ""; document.getElementById("tmdb_director").value = ""; document.getElementById("tmdb_cast").value = ""; tmdbCastData = [];
   document.getElementById("duration").value = "—";
   document.getElementById("poster_url").value = "https://via.placeholder.com/500x750?text=Cima+Cima";
   document.getElementById("category").value = "أفلام عربي";
@@ -913,7 +913,7 @@ function startEdit(id) {
   document.getElementById("rating").value = row.rating != null ? row.rating : "";
   document.getElementById("duration").value = row.duration || "—";
   document.getElementById("description").value = row.description || "";
-  const tmdbMeta = extractTMDBMetaFromEpisodes(row.episodes); document.getElementById("tmdb_genres").value=tmdbMeta.genres||""; document.getElementById("tmdb_country").value=tmdbMeta.country||""; document.getElementById("tmdb_certification").value=tmdbMeta.certification||""; document.getElementById("tmdb_director").value=tmdbMeta.director||""; tmdbCastData = Array.isArray(tmdbMeta.cast) ? tmdbMeta.cast : [];
+  const tmdbMeta = extractTMDBMetaFromEpisodes(row.episodes); document.getElementById("tmdb_genres").value=tmdbMeta.genres||""; document.getElementById("tmdb_country").value=tmdbMeta.country||""; document.getElementById("tmdb_certification").value=tmdbMeta.certification||""; document.getElementById("tmdb_release").value=tmdbMeta.releaseDate||""; document.getElementById("tmdb_director").value=tmdbMeta.director||""; tmdbCastData = Array.isArray(tmdbMeta.cast) ? tmdbMeta.cast : [];
    document.getElementById("tmdb_cast").value = tmdbCastData.map(x => x.name || x).join("، ");
   document.getElementById("poster_url").value = row.poster_url || "";
   document.getElementById("watchList").innerHTML = ""; watchCounter = 0;

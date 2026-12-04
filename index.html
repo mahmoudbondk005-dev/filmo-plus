@@ -492,7 +492,8 @@ main,#newHome,.lat-wrap,.lat-row{min-width:0;max-width:100%}
 (function(){
   var tab="all", page=1, PER=18, yr="", rate=0;
   function num(x){var n=Number(x.id);return isNaN(n)?0:n}
-  function sorted(){return allItems.slice().sort(function(p,q){return num(q)-num(p)})}
+  function relKey(x){var d=x.tmdbMeta&&x.tmdbMeta.releaseDate; if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d; var y=Number(x.year)||0; return y?(y+"-01-01"):"0000-00-00"}
+  function sorted(){return allItems.slice().sort(function(p,q){var a=relKey(p),b=relKey(q); if(a!==b)return a<b?1:-1; return num(q)-num(p)})}
   function items(){
     var a=sorted();
     if(tab==="new")a=a.slice(0,30);
@@ -775,7 +776,7 @@ function parseTMDBMeta(val) {
     genres: meta.genres || "",
     country: meta.country || "",
     certification: meta.certification || "",
-    director: meta.director || "",
+    director: meta.director || "", releaseDate: String(meta.releaseDate || "").slice(0, 10),
     cast: cast.filter(x => x && (x.name || x.photo)).slice(0,10)
   };
 }
