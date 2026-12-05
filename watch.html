@@ -1851,6 +1851,18 @@ loadMovies();
 </script>
 <script>
 (function(){
+  if(!/[?&]debug=1/.test(location.search))return;
+  window.__dbg=function(msg){
+    var bx=document.getElementById("dbgErr");
+    if(!bx){bx=document.createElement("pre");bx.id="dbgErr";bx.style.cssText="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;background:#3a0d0d;color:#fff;border:1px solid #ff6b6b;border-radius:8px;padding:10px;margin:8px;font-size:12px;position:relative;z-index:60";document.body.insertBefore(bx,document.body.firstChild)}
+    bx.textContent+=msg+"\n";
+  };
+  window.addEventListener("error",function(e){window.__dbg("error: "+e.message+" @"+(e.lineno||"")+":"+(e.colno||""))});
+  window.addEventListener("unhandledrejection",function(e){window.__dbg("promise: "+String(e.reason&&e.reason.message||e.reason))});
+})();
+</script>
+<script>
+(function(){
   var prev=show;
   var IC={
     clap:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2.500-4.500 4 1.500 4-1.500 4 1.500L21 9M8 9l1.500-3M13 9l1.500-3"/>',
@@ -1914,7 +1926,7 @@ loadMovies();
       window.__noScroll=true; var si=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(){};
       setTimeout(function(){Element.prototype.scrollIntoView=si;window.__noScroll=false},1800);
     }
-    prev(x,p);
+    try{prev(x,p)}catch(err){console.error("show() failed, continuing with the new layout:",err); if(window.__dbg)window.__dbg("show() error: "+String(err&&err.stack||err))}
     if(!x)return;
     var d=document.getElementById("details"), series=isSeries(x.type);
     d.classList.add("is-movie"); d.classList.toggle("is-series",series);
