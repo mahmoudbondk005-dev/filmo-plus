@@ -111,7 +111,6 @@ footer{border-top:1px solid #202532;margin-top:55px;padding:30px 18px;text-align
 .detail-poster{aspect-ratio:2/3;overflow:hidden;}
 .detail-poster>#dimg{display:block;width:100%;height:100%;object-fit:cover;}
 
-
 :root{--gold:#ffb000;--bg:#090b10;--card:#141821;--line:#202633}
 .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px}
 .foot-links a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;text-decoration:none;color:#dfe3eb}
@@ -191,7 +190,6 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 .detail-actions{grid-column:auto}
 }
 
-
 #serverBox .download-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 #serverBox .download-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
 #serverBox .download-btn:hover{border-color:var(--gold);color:var(--gold)}
@@ -207,16 +205,11 @@ footer{margin-top:56px;padding:32px 16px 36px;background:#0b0e15;border-top:1px 
 /* ===== صفحة الفيلم المدمجة: تفاصيل + مشاهدة في صفحة واحدة ===== */
 .dtags{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
 .tag{padding:9px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#dfe3eb;font-size:15px}
-.page-watch #details.is-movie{display:flex!important;flex-direction:column}
+
 .is-movie .detail{display:block!important;order:1!important}
 .is-movie .detail-poster{width:min(62%,280px);height:auto;aspect-ratio:2/3;margin:6px auto 20px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
 .is-movie .detail-poster .poster-rating,.is-movie .detail-poster .poster-watermark,.is-movie .detail-actions{display:none!important}
-.page-watch #details.is-movie>#serverBox{order:2!important}
-.page-watch #details.is-movie>#playerWrap{order:3!important}
-.page-watch #details.is-movie>#downloadWatchBox{order:4!important}
-.page-watch #details.is-movie:not(.is-series)>#episodesBox{display:none!important}
-.page-watch #details.is-movie>#related{order:6!important}
-.page-watch #details.is-movie>#epInfo{order:5!important}
+
 .pl-start{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;border:0;background:#000 center/cover no-repeat;cursor:pointer}
 .pl-btn{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--gold);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .15s}
 .pl-start:hover .pl-btn{transform:scale(1.07)}
@@ -238,15 +231,13 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .hb-more .i-x{display:none}
 
 /* ===== ترتيب صفحة المشاهدة: سيرفرات ← مشغّل ← تحميل ← حلقات ===== */
-.page-watch #details.is-movie>#watchBack{order:0!important}
-.page-watch #details.is-movie>#serverBox{order:2!important}
-.page-watch #details.is-movie>#epServers{order:3!important}
+
 .page-watch #details.is-movie>#epNav{order:4!important}
 .page-watch #details.is-movie>#playerWrap{order:5!important}
 .page-watch #details.is-movie>#nextEp{order:6!important}
-.page-watch #details.is-movie>#downloadWatchBox{order:7!important}
+
 .page-watch #details.is-series>#episodesBox{display:block!important;visibility:visible!important;order:8!important;margin-top:26px}
-.page-watch #details.is-movie>#epInfo{order:9!important}
+
 .page-watch #details.is-movie>#related{order:10!important}
 /* قائمة الحلقات: صفوف بسيطة بأيقونة تشغيل */
 #episodesBox h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:22px;font-weight:700;color:#fff}
@@ -267,8 +258,6 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .page-watch #details.is-movie #dmeta{display:flex!important}
 .page-watch #details.is-movie .detail p{display:block!important}
 .page-watch #bcNav{display:none!important}
-
-.page-watch #details.is-movie:not(.is-series)>#epInfo{display:none!important}
 
 /* ===== الجزء العلوي: خلفية البوستر + بوستر بزر تشغيل + شارات بأيقونات ===== */
 .page-watch #details.is-movie{position:relative}
@@ -298,8 +287,7 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 
 /* حجم البوستر في الأعلى + مسار التنقل في سطر واحد */
 .page-watch #details.is-movie .detail-poster{width:min(60%,290px)!important;height:auto!important;flex:none!important;margin:8px auto 22px!important;border-radius:22px}
-.page-watch #details.is-movie .detail-poster img{width:100%!important;height:100%!important;object-fit:cover}
-.page-watch #details.is-movie .detail-poster .poster-rating{display:none!important}
+
 .crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-size:13px}
 .crumbs a,.crumbs i{flex:0 0 auto}
 .crumbs span{flex:0 0 auto}
@@ -307,22 +295,21 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 
 /* ربما يعجبك أيضاً: الأعمال تحت بعض بدل صف يتحرك جنب */
 .page-watch #related #grid-related{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;overflow:visible;scroll-snap-type:none;padding:0}
-.page-watch #related #grid-related .card{flex:none;width:auto;max-width:none}
+
 @media (min-width:720px){.page-watch #related #grid-related{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){.page-watch #related #grid-related{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* ===== المسلسلات: قائمة الحلقات كصفوف + إخفاء صندوق التفاصيل ===== */
 .page-watch #details.is-movie>#epInfo{display:none!important}
-.page-watch #episodesBox .ep-list,.page-watch #episodesBox .season-eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+
 .page-watch #episodesBox .ep-btn.ep-card{display:flex!important;align-items:center;gap:14px;width:auto!important;min-width:0!important;height:auto!important;min-height:68px!important;aspect-ratio:auto!important;padding:10px 12px!important;overflow:visible!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card2);color:#fff;font-size:17px!important;font-weight:700;text-align:right;white-space:normal!important;justify-content:flex-start!important}
-.page-watch #episodesBox .ep-btn.ep-card.active{background:var(--gold);border-color:var(--gold)!important;color:#111}
+
 .page-watch #episodesBox .ep-btn.ep-card .ep-badge{position:static!important;display:block;padding:0!important;background:none!important;color:inherit!important;font-size:inherit!important;font-weight:inherit;line-height:1.4;transform:none!important}
-.page-watch #episodesBox .ep-btn.ep-card img,.page-watch #episodesBox .ep-btn.ep-card .ep-year{display:none!important}
 
 /* قائمة الحلقات: أعمدة وأيقونة التشغيل (بأولوية أعلى من القواعد القديمة) */
-.page-watch #episodesBox #epList,.page-watch #episodesBox #seasonEpisodesList,.page-watch #episodesBox .season-eps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+
 .page-watch #episodesBox .ep-btn.ep-card::before{content:""!important;position:static!important;inset:auto!important;z-index:auto!important;display:block!important;flex:0 0 auto;width:46px!important;height:46px!important;border-radius:10px!important;background:#2a3350 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat!important}
-.page-watch #episodesBox .ep-btn.ep-card.active::before{background:rgba(0,0,0,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat!important}
+
 .page-watch #episodesBox .ep-btn.ep-card .ep-badge{background-image:none!important;box-shadow:none!important;border:0!important;z-index:auto!important;text-shadow:none!important}
 .page-watch #episodesBox .ep-btn.ep-card::after{display:none!important}
 
@@ -331,7 +318,7 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 @media (min-width:720px){.page-watch #details #episodesBox #epList:not(:has(#seasonTabs)),.page-watch #details #episodesBox #seasonEpisodesList{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (min-width:1000px){.page-watch #details #episodesBox #epList:not(:has(#seasonTabs)),.page-watch #details #episodesBox #seasonEpisodesList{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .page-watch #details #episodesBox .ep-btn.ep-card.active{background:var(--gold)!important;border-color:var(--gold)!important;color:#111!important}
-.page-watch #details #episodesBox .ep-btn.ep-card.active .ep-badge{color:#111!important}
+
 </style>
 <script>
 /* hls.js يتحمّل عند الحاجة فقط (أول تشغيل لرابط m3u8)، لأن أغلب السيرفرات iframe ولا تحتاجه */
@@ -354,16 +341,15 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 <script>if(/[?&]movie=/.test(location.search))document.documentElement.classList.add("route-movie")</script>
 
 <style>
-.page-movie #homePage,.page-movie #favoritesSection,.page-movie #historySection,.page-watch #homePage,.page-watch #favoritesSection,.page-watch #historySection{display:none!important}
-.page-movie #details,.page-watch #details{display:block!important}
+
 .page-movie #details{max-width:1100px}
 .page-movie #details>.back{display:inline-block}
 .page-movie .detail{background:linear-gradient(180deg,#0d1420,#0a1019);border:1px solid #202c3e;border-radius:16px;padding:24px;gap:30px}
 .page-movie .detail-poster{width:300px;flex:0 0 300px}.page-movie .detail img{width:300px;height:450px;border-radius:12px}
 .page-movie .detail h1{font-size:36px;margin-top:18px}.page-movie .detail p{font-size:16px;line-height:2}
 .page-movie .detail-actions{max-width:520px;margin-top:22px}.page-movie #episodesBox,.page-movie #serverBox,.page-movie #playerWrap,.page-movie #nextEp{display:none!important}
-.page-watch #details{max-width:1000px}.page-watch .detail{background:linear-gradient(180deg,#0d1420,#0a1019);border:1px solid #202c3e;border-radius:16px;padding:18px;gap:18px}.page-watch .detail-poster{width:155px;flex:0 0 155px}.page-watch .detail img{width:155px;height:225px}.page-watch .detail h1{font-size:27px;margin-top:8px}.page-watch .detail p{display:none}.page-watch .detail-actions{display:none}.page-watch #episodesBox{display:block!important}.page-watch #serverBox{display:block!important}.page-watch #playerWrap{margin-top:18px}.page-watch #downloadBtn,.page-watch #watchBtn,.page-watch #favDetailBtn{display:none!important}
-.page-watch #serverBox .download-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.page-watch #serverBox .download-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:10px 12px;background:linear-gradient(145deg,#171d28,#111620);border:1px solid #2a3445;border-radius:15px;color:#f7f9fc;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 5px 16px #0004;transition:.18s ease;overflow:hidden}.page-watch #serverBox .download-btn:before{content:"▶";display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#252f40;color:#dfe6f1;font-size:12px}.page-watch #serverBox .download-btn:hover{border-color:#ef3340;transform:translateY(-1px);box-shadow:0 8px 20px #0006}.page-watch #serverBox .download-btn:hover:before{background:#ef3340;color:#fff}.page-watch #serverBox .download-btn:active{transform:scale(.98)}.page-watch #serverBox .download-btn.server-active{border-color:#ef3340;background:linear-gradient(145deg,#3a1118,#19151d);box-shadow:0 0 0 1px #ef334055,0 8px 22px #0007}.page-watch #serverBox .download-btn.server-active:before{background:#ef3340;color:#fff}.page-watch #downloadWatchBox{display:block!important;margin-top:18px}.page-watch #downloadWatchBox .download-list{display:grid;gap:8px}.page-watch #downloadWatchBox .download-btn{justify-content:space-between}.page-watch footer{margin-top:35px}@media(max-width:520px){.page-watch #serverBox .download-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.page-watch #serverBox .download-btn{min-height:54px;padding:9px 10px;border-radius:14px;font-size:14px}.page-watch #serverBox .download-btn:before{flex-basis:31px;width:31px;height:31px;border-radius:9px;font-size:11px}}
+.page-watch .detail{background:linear-gradient(180deg,#0d1420,#0a1019);border:1px solid #202c3e;border-radius:16px;padding:18px;gap:18px}.page-watch #playerWrap{margin-top:18px}.page-watch #downloadBtn,.page-watch #watchBtn,.page-watch #favDetailBtn{display:none!important}
+.page-watch #serverBox .download-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.page-watch #serverBox .download-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:10px 12px;background:linear-gradient(145deg,#171d28,#111620);border:1px solid #2a3445;border-radius:15px;color:#f7f9fc;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 5px 16px #0004;transition:.18s ease;overflow:hidden}.page-watch #serverBox .download-btn:hover{border-color:#ef3340;transform:translateY(-1px);box-shadow:0 8px 20px #0006}.page-watch #serverBox .download-btn:hover:before{background:#ef3340;color:#fff}.page-watch #serverBox .download-btn:active{transform:scale(.98)}.page-watch #downloadWatchBox{display:block!important;margin-top:18px}.page-watch #downloadWatchBox .download-list{display:grid;gap:8px}.page-watch #downloadWatchBox .download-btn{justify-content:space-between}.page-watch footer{margin-top:35px}@media(max-width:520px){.page-watch #serverBox .download-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.page-watch #serverBox .download-btn{min-height:54px;padding:9px 10px;border-radius:14px;font-size:14px}.page-watch #serverBox .download-btn:before{flex-basis:31px;width:31px;height:31px;border-radius:9px;font-size:11px}}
 @media(max-width:700px){.page-movie .detail{flex-direction:column}.page-movie .detail-poster,.page-movie .detail img{width:190px;flex-basis:auto;height:auto;margin:auto}.page-movie .detail h1{text-align:center;font-size:26px}.page-watch .detail{align-items:center}.page-watch .detail-poster,.page-watch .detail img{width:110px;height:160px}.page-watch .detail h1{font-size:21px}}
 
 /* ترتيب صفحة المشاهدة: السيرفرات ← الفيديو ← التحميل */
@@ -371,21 +357,9 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
   display:flex!important;
   flex-direction:column;
 }
-.page-watch #details > .back{order:0}
-.page-watch #details > .detail{order:1}
-.page-watch #details > #serverBox{order:2}
-.page-watch #details > #episodesBox{order:3}
-.page-watch #details > #playerWrap{order:4}
-.page-watch #details > #nextEp{order:5}
-.page-watch #details > #downloadWatchBox{order:6}
-.page-watch #details > #related{order:7}
-
 
 /* ترتيب صفحة المشاهدة: السيرفرات ← الحلقات ← الفيديو ← التحميل */
-.page-watch #details > #episodesBox{order:3!important;display:block!important}
-.page-watch #details > #playerWrap{order:4!important}
-.page-watch #details > #nextEp{order:5!important}
-.page-watch #details > #downloadWatchBox{order:6!important}
+
 .page-watch #nextEp{width:100%;margin:10px 0 0!important;padding:13px 16px;border-radius:12px;font-size:15px;font-weight:700}
 .page-watch #nextEp svg{vertical-align:-4px;margin-inline-start:6px}
 /* قائمة الحلقات في صفحة المشاهدة — تصميم صغير واحترافي */
@@ -407,28 +381,9 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
   width:27px;height:27px;border-radius:8px;
   background:#ffb00018;border:1px solid #ffb00035;color:#ffb000;font-size:15px;
 }
-.page-watch #epList{
-  display:flex!important;flex-wrap:nowrap!important;
-  gap:7px!important;overflow-x:auto!important;overflow-y:hidden;
-  padding:2px 1px 5px!important;
-  scrollbar-width:thin;
-  -webkit-overflow-scrolling:touch;
-}
-.page-watch #epList::-webkit-scrollbar,.page-watch .season-eps::-webkit-scrollbar{height:4px}
-.page-watch #epList::-webkit-scrollbar-thumb,.page-watch .season-eps::-webkit-scrollbar-thumb{background:#344055;border-radius:99px}
-.page-watch #episodesBox .ep-btn{
-  flex:0 0 auto!important;min-width:58px!important;height:38px;
-  padding:0 11px!important;border-radius:10px!important;
-  background:#171f2b!important;border:1px solid #293548!important;
-  color:#dfe5ee!important;font-size:12px!important;font-weight:700;
-  transition:.16s ease;
-}
+
 .page-watch #episodesBox .ep-btn:hover{border-color:#ffb000!important;color:#ffb000!important;transform:translateY(-1px)}
-.page-watch #episodesBox .ep-btn.active{
-  background:linear-gradient(135deg,#ffb000,#ffca52)!important;
-  border-color:#ffb000!important;color:#111!important;
-  box-shadow:0 4px 12px #ffb00033;
-}
+
 .page-watch #episodesBox .ep-btn.done:not(.active){color:#9fa8b7!important}
 .page-watch #seasonTabs{
   display:flex!important;flex-wrap:nowrap!important;gap:7px!important;
@@ -487,21 +442,17 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 @media(hover:hover){.back:hover{border-color:#ffb000}}
 
 /* Watch page: pro episode cards */
-.page-watch .detail{box-shadow:0 14px 40px #0006}
-.page-watch .detail h1{line-height:1.35}
+
 .page-watch #dmeta{color:#a3a8b3;font-size:13px}
 .page-watch #playerWrap{box-shadow:0 18px 50px #000a;border:1px solid #1d2636}
 .page-watch #episodesBox{background:#0f1622;border:1px solid #202c3e;border-radius:16px;padding:16px}
-.page-watch #episodesBox h3{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:14px}
+
 .page-watch #episodesBox h3::before{content:"";width:4px;height:18px;border-radius:4px;background:#ffb000}
-.page-watch #epList:not(:has(#seasonTabs)),.page-watch #seasonEpisodesList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:10px!important;padding:2px 2px 4px!important;scrollbar-width:thin;scrollbar-color:#344055 transparent}
+
 .page-watch #episodesBox .ep-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0!important;height:48px!important;padding:0 10px!important;border-radius:12px!important;font-size:13px!important;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,#1a2332,#141c29)!important;border:1px solid #2a3649!important;color:#e6ebf3!important;transition:transform .15s,border-color .15s,box-shadow .15s}
 @media(hover:hover){.page-watch #episodesBox .ep-btn:hover{border-color:#ffb000!important;color:#ffb000!important;transform:translateY(-2px);box-shadow:0 8px 18px #0006}}
 .page-watch #episodesBox .ep-btn.done:not(.active){color:#a9b3c2!important;opacity:.9!important}
-.page-watch #episodesBox .ep-btn.done::after{content:"✓";position:absolute;top:5px;left:6px;width:16px;height:16px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:10px;display:grid;place-items:center}
-.page-watch #episodesBox .ep-btn.active{background:linear-gradient(135deg,#ffb000,#ffca52)!important;border-color:#ffb000!important;color:#111!important;box-shadow:0 6px 16px #ffb00040}
-.page-watch #episodesBox .ep-btn.active::before{content:"▶";font-size:10px}
-.page-watch #episodesBox .ep-btn.active.done::after{background:#111;color:#ffb000}
+
 .page-watch #seasonTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding-bottom:6px;margin-bottom:12px!important;scrollbar-width:none}
 .page-watch #seasonTabs::-webkit-scrollbar{display:none}
 .page-watch #seasonTabs .ep-btn{flex:0 0 auto;height:38px!important;padding:0 18px!important;border-radius:999px!important;font-size:13px!important;overflow:visible;text-overflow:clip}
@@ -509,14 +460,14 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 @media(max-width:600px){.page-watch #episodesBox{padding:12px}.page-watch #epList:not(:has(#seasonTabs)),.page-watch #seasonEpisodesList{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important}.page-watch #episodesBox .ep-btn{height:44px!important;font-size:12px!important}}
 
 /* hide episodes box when empty (movies) + range chips */
-.page-watch #episodesBox:has(#epList:empty){display:none!important}
+
 .ep-range{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scrollbar-width:none}
 .ep-range::-webkit-scrollbar{display:none}
 .ep-range button{flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;background:#151d29;border:1px solid #2a3649;color:#c9d1dd;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .ep-range button.on{background:#ffb000;border-color:#ffb000;color:#111}
 
 /* Episode servers */
-.page-watch #details > #epServers{order:4}
+
 .ep-servers{margin:12px 0 0;padding:12px 14px;background:#0f1622;border:1px solid #202c3e;border-radius:14px}
 .eps-title{font-size:13px;font-weight:700;color:#a3a8b3;margin-bottom:9px}
 .eps-row{display:flex;flex-wrap:wrap;gap:8px}
@@ -524,17 +475,14 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .eps-btn.active{background:#ffb000;border-color:#ffb000;color:#111}
 @media(hover:hover){.eps-btn:hover:not(.active){border-color:#ffb000;color:#ffb000}}
 
-
 /* Watch page layout: back > details > servers > video > episode nav > episodes > downloads */
-.page-watch #details > .back{order:0!important}
-.page-watch #details > .detail{order:1!important;margin-top:12px}
+
 .page-watch #details > #serverBox{order:2!important}
 .page-watch #details > #epServers{order:3!important}
-.page-watch #details > #playerWrap{order:4!important}
-.page-watch #details > #epNav{order:5!important}
+
 .page-watch #details > #episodesBox{order:6!important}
 .page-watch #details > #downloadWatchBox{order:7!important}
-.page-watch #details > #related{order:8!important}
+
 .page-watch #details > #nextEp{display:none!important}
 /* server cards (2 columns) */
 .page-watch #serverBox,.page-watch #epServers{background:#0f1622;border:1px solid #202c3e;border-radius:18px;padding:12px;margin:12px 0 0}
@@ -549,7 +497,7 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .page-watch #serverBox .download-btn:hover{border-color:#ffb000;transform:none}
 .page-watch #serverBox .download-btn:hover:before{background:#ffb000;color:#111}
 .page-watch #serverBox .download-btn.server-active,.eps-btn.active{box-shadow:0 6px 16px #ffb00040}
-.page-watch #serverBox .download-btn.server-active:before,.eps-btn.active::before{background:#111;color:#ffb000}
+
 .eps-btn{justify-content:flex-start;overflow:hidden;white-space:nowrap}
 /* episode navigator: previous | current | next */
 .ep-nav{display:flex;gap:10px;align-items:stretch;margin:12px 0 0;padding:10px;background:#0f1622;border:1px solid #202c3e;border-radius:18px}
@@ -560,19 +508,18 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 @media(hover:hover){.epn-side:not(:disabled):hover{border-color:#ffb000}}
 
 /* ===== كروت الحلقات (شكل الشبكة بالصور) ===== */
-.page-watch{--ep-accent:#ffb000;--ep-badge:#ffb000}
+
 .page-watch #episodesBox #seasonEpisodesList,
 .page-watch #episodesBox #epList:not(:has(#seasonTabs)){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px!important;overflow:visible!important;padding:4px 2px 6px!important}
 @media(min-width:700px){.page-watch #episodesBox #seasonEpisodesList,.page-watch #episodesBox #epList:not(:has(#seasonTabs)){grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}}
 .page-watch #episodesBox .ep-btn.ep-card{display:block;position:relative;width:100%;aspect-ratio:16/10;height:auto!important;min-width:0!important;padding:0!important;border-radius:14px!important;overflow:hidden;background:#1a2230!important;border:2px solid transparent!important;color:#fff!important;font-size:11px!important;font-weight:700;transform:none;opacity:1!important}
 .page-watch #episodesBox .ep-btn.ep-card img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center 25%;border-radius:0!important;display:block}
-.page-watch #episodesBox .ep-btn.ep-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.72));z-index:1}
+
 .page-watch #episodesBox .ep-card .ep-badge{position:absolute;top:6px;right:6px;z-index:2;max-width:calc(100% - 12px);background:var(--ep-badge);color:#111;padding:3px 8px;border-radius:7px;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page-watch #episodesBox .ep-card .ep-year{position:absolute;bottom:6px;right:9px;z-index:2;font-size:13px;font-weight:900;text-shadow:0 1px 4px #000}
 .page-watch #episodesBox .ep-btn.ep-card.done::after{content:"✓";position:absolute;bottom:6px;left:7px;top:auto;width:18px;height:18px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:11px;display:grid;place-items:center;z-index:2}
 .page-watch #episodesBox .ep-btn.ep-card.active{border-color:var(--ep-accent)!important;background:#1a2230!important;color:#fff!important;box-shadow:0 0 0 2px #ffb00055,0 6px 18px #ffb00033}
-.page-watch #episodesBox .ep-btn.ep-card.active::before{content:"";background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.72))}
-.page-watch #episodesBox .ep-btn.ep-card.active.done::after{background:var(--ep-accent);color:#111}
+
 @media(hover:hover){.page-watch #episodesBox .ep-btn.ep-card:hover{border-color:var(--ep-accent)!important;transform:translateY(-2px)}}
 .page-watch #seasonTabs .ep-btn.active{background:#ffb000!important;border-color:#ffb000!important;color:#111!important;box-shadow:none}
 .season-head{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
@@ -591,17 +538,14 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .detail-poster .poster-watermark{font-size:12px;padding:5px 13px 5px 10px;left:12px;bottom:12px}
 .detail-poster .poster-watermark::before{border-top-width:5px;border-bottom-width:5px;border-left-width:8px}
 
-.page-watch #episodesBox a.ep-btn.ep-card{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-
 /* ===== صفحة المشاهدة: رجوع + عنوان + سيرفرات + مشغل (بدون بوستر/تقييم) ===== */
-.page-watch .detail-poster,.page-watch #dmeta,.page-watch .detail .poster-rating{display:none!important}
+
 .page-watch .detail{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:6px 0 0!important}
 .page-watch .detail h1{font-size:24px!important;line-height:1.6;margin:8px 0 4px!important;text-align:right!important;font-weight:900}
 .page-watch #details>.watch-back{display:flex;align-items:center;gap:12px;width:100%;padding:0!important;margin:4px 0 2px;background:none!important;border:0!important;color:#a3a8b3;font-size:16px;font-weight:700;text-decoration:none}
 .page-watch .watch-back .wb-arrow{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#171d27;border:1px solid #253145;display:grid;place-items:center;color:#e6ebf3;font-size:20px;line-height:1}
 .page-watch .watch-back .wb-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(hover:hover){.page-watch .watch-back:hover .wb-arrow{border-color:#ffb000;color:#ffb000}}
-.page-watch #serverBox:empty,.page-watch #serverBox.is-empty{display:none!important}
 
 /* ===== قسم تفاصيل الحلقة في آخر الصفحة ===== */
 .ep-info:empty{display:none}
@@ -687,7 +631,7 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
   </section>
 </main>
 
-<div id="details" class="wrap">
+<div id="details" class="wrap is-movie">
   <a id="watchBack" class="back watch-back" href="/"><span class="wb-arrow" aria-hidden="true">→</span><span class="wb-name" id="wbName"></span></a>
   <div class="detail">
     <div class="detail-poster" style="position:relative"><img id="dimg" alt="" width="300" height="450" fetchpriority="high" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover"><span class="poster-rating" id="dRating">⭐ —</span><span class="poster-watermark">سيما سيما</span></div>
