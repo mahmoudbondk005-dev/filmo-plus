@@ -570,7 +570,7 @@ export default {
             const oldRow = await getMovie(legacyId);
             if (oldRow && oldRow.title) return redirect301(itemPath(oldRow));
             if (oldRow === null) return notFound(env, url, request);
-            return unavailable(env, url, request, ["/index.html"]);
+            return unavailable(env, url, request, ["/", "/index.html"]);
           }
         } else if (p !== "/") {
           return redirect301("/");
@@ -605,13 +605,13 @@ export default {
           if (!cat) return notFound(env, url, request);
           const canonical = categoryPath(cat.name);
           if (p.replace(/\/$/, "") !== canonical) return redirect301(canonical);
-          const page = await loadHtml(env, url, request, ["/index.html"]);
-          if (!page) return unavailable(env, url, request, ["/index.html"]);
+          const page = await loadHtml(env, url, request, ["/", "/index.html"]);
+          if (!page) return unavailable(env, url, request, ["/", "/index.html"]);
           const html = categoryPageHtml(await page.text(), cat, cats);
           return new Response(html, { status: 200, headers: HTML_OK });
         } catch (e) {
           // أي خطأ غير متوقع في صفحة التصنيف: 503 مؤقتة (الزاحف يعيد المحاولة) وليس 404
-          return unavailable(env, url, request, ["/index.html"]);
+          return unavailable(env, url, request, ["/", "/index.html"]);
         }
       }
 
@@ -630,7 +630,7 @@ export default {
         const row = await getMovie(id);
         if (row === null) return notFound(env, url, request);
         // قاعدة البيانات غير متاحة مؤقتًا: 503 بدل 404 حتى لا تُحذف الصفحة من الفهرس
-        if (row === undefined) return unavailable(env, url, request, ["/watch.html", "/watch", "/index.html"]);
+        if (row === undefined) return unavailable(env, url, request, ["/watch", "/", "/index.html"]);
         if (!row.title || !isSeries(row.category)) return notFound(env, url, request);
         const seasonNumber = Number(episodeMatch[2] || 0);
         const episodeNumber = Number(episodeMatch[3]);
@@ -642,7 +642,7 @@ export default {
         if (!info) return notFound(env, url, request);
         const canonical = itemPath(row) + (seasonNumber ? `/season/${seasonNumber}` : "") + `/episode/${episodeNumber}`;
         if (p.replace(/\/$/, "") !== canonical) return redirect301(canonical);
-        const page = await loadHtml(env, url, request, ["/watch.html", "/watch", "/index.html"]);
+        const page = await loadHtml(env, url, request, ["/watch", "/watch.html", "/", "/index.html"]);
         if (!page) return env.ASSETS.fetch(request);
         const related = await getRelated(row);
         const html = injectEpisodeSeo(await page.text(), row, SITE + canonical, info, { related });
@@ -656,7 +656,7 @@ export default {
         const row = await getMovie(id);
         if (row === null) return notFound(env, url, request);
         // قاعدة البيانات غير متاحة مؤقتًا: 503 (الزاحف يعيد المحاولة) بدل صفحة 200 عامة بلا SEO
-        if (row === undefined) return unavailable(env, url, request, ["/watch.html", "/watch", "/index.html"]);
+        if (row === undefined) return unavailable(env, url, request, ["/watch", "/", "/index.html"]);
         if (row.title) {
           const canon = itemPath(row);
           let same = false;
@@ -665,8 +665,8 @@ export default {
         }
         // الرابط الجميل يعرض صفحة الفيلم الحقيقية (movie.html) بنفس الـ SEO
         const mergedWatch = true;
-    const page = await loadHtml(env, url, request, mergedWatch ? ["/watch.html", "/watch"] : ["/movie.html", "/movie"]);
-        const asset = page || await loadHtml(env, url, request, ["/index.html", "/"]);
+    const page = await loadHtml(env, url, request, mergedWatch ? ["/watch", "/watch.html"] : ["/movie", "/movie.html"]);
+        const asset = page || await loadHtml(env, url, request, ["/", "/index.html"]);
         if (!asset) return env.ASSETS.fetch(request);
         const related = await getRelated(row);
         let html = injectSeo(await asset.text(), row, SITE + itemPath(row), { related });
@@ -689,7 +689,7 @@ export default {
       return env.ASSETS.fetch(request);
     } catch (e) {
       if (/^\/(movie|series|category)\//i.test(url.pathname)) {
-        try { return await unavailable(env, url, request, ["/watch.html", "/index.html"]); } catch (e2) {}
+        try { return await unavailable(env, url, request, ["/watch", "/", "/index.html"]); } catch (e2) {}
       }
       return env.ASSETS.fetch(request);
     }
