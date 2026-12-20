@@ -38,12 +38,45 @@ function trimText(s, max) {
   if (i > max * 0.6) c = c.slice(0, i);
   return c.replace(/[\s\u060C,.;:\u061F!\-]+$/, "") + "\u2026";
 }
+// ===== أوصاف محرَّرة لكل عمل: تُقرأ من /seo-data.json في جذر الموقع (لا تعتمد على قاعدة البيانات) =====
+let SEO_DATA = null;
+async function loadSeoData(env, url, request) {
+  if (SEO_DATA) return SEO_DATA;
+  SEO_DATA = {};
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL("/seo-data.json", url), request));
+    if (r && r.status === 200) {
+      const data = await r.json();
+      if (data && typeof data === "object") SEO_DATA = data;
+    }
+  } catch (e) { SEO_DATA = {}; }
+  return SEO_DATA;
+}
+function seoEntry(row) {
+  if (!SEO_DATA) return null;
+  const id = String((row && (row.Id ?? row.id)) ?? "");
+  return (id && SEO_DATA[id]) || null;
+}
 function description(row) {
   const type = isSeries(row.category) ? "مسلسل" : "فيلم";
   const year = row.year ? ` ${row.year}` : "";
   const lead = `مشاهدة وتحميل ${type} ${row.title || ""}${year} كامل اون لاين.`.replace(/\s+/g, " ");
-  const d = String(row.description || "").trim().replace(/\s+/g, " ");
+  const own = seoEntry(row);
+  const d = String((own && own.meta) || row.description || "").trim().replace(/\s+/g, " ");
   return trimText(d ? `${lead} ${d}` : `${lead} معلومات العمل وقصته وروابط المشاهدة عبر سيما سيما.`, 160);
+}
+// قسم تحريري مرئي للزائر والزاحف: يظهر فقط للأعمال التي لها وصف محرَّر في seo-data.json
+function editorialHtml(row) {
+  const e = seoEntry(row);
+  if (!e || !String(e.text || "").trim()) return "";
+  const kind = isSeries(row.category) ? "مسلسل" : "فيلم";
+  const facts = [];
+  if (row.year) facts.push(`سنة الإنتاج: ${row.year}`);
+  if (e.director) facts.push(`الإخراج: ${e.director}`);
+  if (e.cast) facts.push(`البطولة: ${Array.isArray(e.cast) ? e.cast.join("، ") : e.cast}`);
+  if (row.category) facts.push(`التصنيف: ${row.category}`);
+  const src = e.source && e.source.url ? `<p style="margin:10px 0 0;font-size:13px;color:#8b93a1">المصدر: <a href="${esc(e.source.url)}" rel="nofollow noopener" target="_blank" style="color:#8b93a1">${esc(e.source.name || e.source.url)}</a></p>` : "";
+  return `<section id="about-work" class="wrap" style="margin:28px auto 0"><div style="padding:18px;background:#0f1622;border:1px solid #202c3e;border-radius:16px"><h2 style="margin:0 0 10px;font-size:20px">عن ${esc(kind)} ${esc(row.title || "")}</h2><p style="margin:0;line-height:1.95">${esc(String(e.text).trim())}</p>${facts.length ? `<p style="margin:12px 0 0;line-height:1.9;color:#a3a8b3">${facts.map(f => esc(f)).join(" • ")}</p>` : ""}${src}</div></section>\n`;
 }
 async function getMovie(id) {
   let sawOk = false;
@@ -198,7 +231,9 @@ function ssrBlock(row, extra) {
 }
 function injectSeo(html, row, url, extra) {
   extra = extra || {};
-  const crumbs = extra.crumbs || [{ name: "الرئيسية", url: SITE + "/" }, { name: row.title || "", url: SITE + itemPath(row) }];
+  const crumbs = extra.crumbs || (row.category
+    ? [{ name: "الرئيسية", url: SITE + "/" }, { name: String(row.category).trim(), url: SITE + categoryPath(String(row.category).trim()) }, { name: row.title || "", url: SITE + itemPath(row) }]
+    : [{ name: "الرئيسية", url: SITE + "/" }, { name: row.title || "", url: SITE + itemPath(row) }]);
   const title = `${row.title || "عمل"} - مشاهدة وتحميل | سيما سيما`;
   const desc = description(row);
   const image = String(row.poster_url || "").trim();
@@ -217,7 +252,7 @@ function injectSeo(html, row, url, extra) {
   if (actors.length) data.actor = actors.map(n => ({ "@type": "Person", "name": n }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const meta = `\n<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n<link rel="canonical" href="${esc(url)}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="سيما سيما">\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(desc)}">\n<meta property="og:url" content="${esc(url)}">${image ? `\n<meta property="og:image" content="${esc(image)}">` : ""}\n<script type="application/ld+json">${json}</script>\n<script type="application/ld+json">${breadcrumbJson(crumbs)}</script>`;
-  return html.replace(/<title>[\s\S]*?<\/title>/i, "").replace(/<meta name="description"[^>]*>/i, "").replace(/<link rel="canonical"[^>]*>/i, "").replace(/<meta property="og:(type|site_name|title|description|url|image)"[^>]*>/gi, "").replace("</head>", meta + "\n<style>body:has(#details[style*=\"display: block\"]) #ssr-seo{display:none!important}body:has(#ssr-seo) #details:not([style*=\"display: block\"]){display:none!important}body:has(#ssr-seo) footer{visibility:hidden}body:has(#details[style*=\"display: block\"]) footer{visibility:visible}</style><noscript><style>footer{visibility:visible!important}</style></noscript>\n</head>").replace('<div id="details"', () => ssrBlock(row, { related: extra.related, crumbs }) + '<div id="details"').replace('<footer', () => aboutHtml(row, extra.related) + '<footer');
+  return html.replace(/<title>[\s\S]*?<\/title>/i, "").replace(/<meta name="description"[^>]*>/i, "").replace(/<link rel="canonical"[^>]*>/i, "").replace(/<meta property="og:(type|site_name|title|description|url|image)"[^>]*>/gi, "").replace("</head>", meta + "\n<style>body:has(#details[style*=\"display: block\"]) #ssr-seo{display:none!important}body:has(#ssr-seo) #details:not([style*=\"display: block\"]){display:none!important}body:has(#ssr-seo) footer{visibility:hidden}body:has(#details[style*=\"display: block\"]) footer{visibility:visible}</style><noscript><style>footer{visibility:visible!important}</style></noscript>\n</head>").replace('<div id="details"', () => ssrBlock(row, { related: extra.related, crumbs }) + '<div id="details"').replace('<footer', () => aboutHtml(row, extra.related) + editorialHtml(row) + '<footer');
 }
 async function loadHtml(env, url, request, paths) {
   for (const p of paths) {
@@ -259,7 +294,7 @@ function sitemapIndex(n) {
 // نخزّن قائمة الروابط في Cache API 10 دقائق حتى لا نسحب الجدول كله من Supabase مع كل طلب
 async function getEntriesCached(ctx) {
   const cache = caches.default;
-  const key = new Request(SITE + "/__cache/sitemap-entries");
+  const key = new Request(SITE + "/__cache/sitemap-entries-v3");
   const hit = await cache.match(key);
   if (hit) { try { return await hit.json(); } catch (e) {} }
   const allRows = await getAllRows();
@@ -436,7 +471,11 @@ function injectEpisodeSeo(html, row, url, info, extra) {
   return out;
 }
 
-function redirect301(path) { return Response.redirect(SITE + path, 301); }
+function redirect301(path) {
+  let loc = SITE + path;
+  try { loc = new URL(path, SITE).toString(); } catch (e) {}
+  return new Response(null, { status: 301, headers: { location: loc, "cache-control": "public, max-age=3600" } });
+}
 async function notFound(env, url, request) {
   const r = await env.ASSETS.fetch(new Request(new URL("/__not-found__", url), request));
   const h = new Headers(r.headers);
@@ -456,9 +495,15 @@ const CATEGORY_PAGE_LIMIT = 120;
 function categoryPath(name) { return "/category/" + encodeURIComponent(slugify(name)); }
 async function getCategoriesCached(ctx) {
   const cache = caches.default;
-  const key = new Request(SITE + "/__cache/categories");
+  const key = new Request(SITE + "/__cache/categories-v3");
   const hit = await cache.match(key);
-  if (hit) { try { return await hit.json(); } catch (e) {} }
+  if (hit) {
+    try {
+      const list = await hit.json();
+      // لا نستخدم مدخلاً مخزّنًا شكله قديم (بلا items) حتى لا تتعطل صفحات التصنيفات
+      if (Array.isArray(list) && list.length && list.every(c => c && Array.isArray(c.items))) return list;
+    } catch (e) {}
+  }
   const rows = await getAllRows();
   const map = {};
   for (const r of rows) {
@@ -511,12 +556,26 @@ export default {
       if (url.pathname === "/sitemap.xml" || /^\/sitemap-\d+\.xml$/.test(url.pathname)) {
         return await handleSitemap(url, ctx);
       }
-      // الروابط القديمة /?movie=ID تتحول بشكل دائم (301) للرابط الأساسي
-      if (url.pathname === "/" && url.searchParams.get("movie")) {
-        const oldRow = await getMovie(url.searchParams.get("movie"));
-        if (oldRow && oldRow.title) return Response.redirect(SITE + itemPath(oldRow), 301);
-      }
       const p = url.pathname;
+
+      // ===== توحيد الروابط القديمة على الرابط الأساسي (301) =====
+      if (p === "/index.html") return redirect301("/");
+      if (p === "/" || p === "/movie" || p === "/movie.html" || p === "/watch" || p === "/watch.html") {
+        if (url.searchParams.has("movie")) {
+          const legacyId = String(url.searchParams.get("movie") || "").trim();
+          // ?movie= الفارغ كان يرجّع 200 بنسخة مكررة من الرئيسية
+          if (!legacyId) return redirect301("/");
+          // /watch?movie=ID يبقى صفحة المشاهدة الحالية (noindex) كما هو
+          if (p !== "/watch" && p !== "/watch.html") {
+            const oldRow = await getMovie(legacyId);
+            if (oldRow && oldRow.title) return redirect301(itemPath(oldRow));
+            if (oldRow === null) return notFound(env, url, request);
+            return unavailable(env, url, request, ["/index.html"]);
+          }
+        } else if (p !== "/") {
+          return redirect301("/");
+        }
+      }
 
       // الصفحة الرئيسية: نضيف قائمة روابط حقيقية لأحدث الأعمال داخل الـ HTML
       if (isGet && p === "/" && !url.search) {
@@ -534,24 +593,30 @@ export default {
         } catch (e) { return asset; }
       }
 
-      // صفحات التصنيفات
-      const catMatch = isGet && p.match(/^\/category\/([^/]+)\/?$/i);
-      if (catMatch) {
-        const hit = await caches.default.match(request);
-        if (hit) return hit;
-        let slug;
-        try { slug = slugify(decodeURIComponent(catMatch[1])); } catch (e) { return notFound(env, url, request); }
-        let cats;
-        try { cats = await getCategoriesCached(ctx); } catch (e) { return unavailable(env, url, request, ["/index.html"]); }
-        const cat = cats.find(c => c.slug === slug);
-        if (!cat) return notFound(env, url, request);
-        if (p.replace(/\/$/, "") !== categoryPath(cat.name)) return redirect301(categoryPath(cat.name));
-        const page = await loadHtml(env, url, request, ["/index.html"]);
-        if (!page) return env.ASSETS.fetch(request);
-        return cacheAndReturn(ctx, request, new Response(categoryPageHtml(await page.text(), cat, cats), { status: 200, headers: HTML_OK }));
+      // صفحات التصنيفات: /category/<slug> — صفحة تصنيف حقيقية بمحتوى من قاعدة البيانات
+      if (isGet && /^\/category\//i.test(p)) {
+        try {
+          const catMatch = p.match(/^\/category\/([^/]+)\/?$/i);
+          if (!catMatch) return notFound(env, url, request);
+          let slug;
+          try { slug = slugify(decodeURIComponent(catMatch[1])); } catch (e) { return notFound(env, url, request); }
+          const cats = await getCategoriesCached(ctx);
+          const cat = (cats || []).find(c => c && c.slug === slug && Array.isArray(c.items));
+          if (!cat) return notFound(env, url, request);
+          const canonical = categoryPath(cat.name);
+          if (p.replace(/\/$/, "") !== canonical) return redirect301(canonical);
+          const page = await loadHtml(env, url, request, ["/index.html"]);
+          if (!page) return unavailable(env, url, request, ["/index.html"]);
+          const html = categoryPageHtml(await page.text(), cat, cats);
+          return new Response(html, { status: 200, headers: HTML_OK });
+        } catch (e) {
+          // أي خطأ غير متوقع في صفحة التصنيف: 503 مؤقتة (الزاحف يعيد المحاولة) وليس 404
+          return unavailable(env, url, request, ["/index.html"]);
+        }
       }
 
       const cacheable = isGet && /^\/(movie|series)\//i.test(p);
+      if (cacheable) { try { await loadSeoData(env, url, request); } catch (e) {} }
       if (cacheable) {
         const hit = await caches.default.match(request);
         if (hit) return hit;
@@ -623,7 +688,7 @@ export default {
       }
       return env.ASSETS.fetch(request);
     } catch (e) {
-      if (/^\/(movie|series)\//i.test(url.pathname)) {
+      if (/^\/(movie|series|category)\//i.test(url.pathname)) {
         try { return await unavailable(env, url, request, ["/watch.html", "/index.html"]); } catch (e2) {}
       }
       return env.ASSETS.fetch(request);

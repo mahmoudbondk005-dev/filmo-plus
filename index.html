@@ -948,7 +948,8 @@ function slugifyArabic(value) {
     .replace(/^-+|-+$/g, "") || "item";
 }
 function itemPath(x) {
-  return "/movie.html?movie=" + encodeURIComponent(String(x.id));
+  // الرابط الأساسي الموحّد (نفس شكل الـ canonical وsitemap) بدل الشكل القديم /movie.html?movie=
+  return prettyPath(x);
 }
 function cacheMovieForNavigation(x) { try { if (x != null && typeof x !== "object") { x = (typeof allItems !== "undefined" ? allItems : []).find(function (i) { return String(i.id) === String(x); }); } if (x) sessionStorage.setItem("cima_nav_movie", JSON.stringify(x)); } catch(e) {} }
 function card(x) {

@@ -950,7 +950,8 @@ function slugifyArabic(value) {
     .replace(/^-+|-+$/g, "") || "item";
 }
 function prettyPath(x) { return "/" + (isSeries(x.type) ? "series" : "movie") + "/" + encodeURIComponent(slugifyArabic(x.name)) + "~" + encodeURIComponent(String(x.id)); } function itemPath(x) {
-  return "/movie.html?movie=" + encodeURIComponent(String(x.id));
+  // الرابط الأساسي الموحّد (نفس شكل الـ canonical وsitemap) بدل الشكل القديم /movie.html?movie=
+  return prettyPath(x);
 }
 function card(x) {
   const poster = safe(x.img || PLACEHOLDER);
@@ -1711,7 +1712,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") { cl
 
 const PAGE_MODE = document.body.classList.contains("page-watch") ? "watch" : "movie";
 const originalItemPath = itemPath;
-function itemPath(x) { return "/movie.html?movie=" + encodeURIComponent(String(x.id)); }
+function itemPath(x) { return prettyPath(x); }
 function openWatchPage(){ if(window.currentMovie) location.href="/watch?movie="+encodeURIComponent(String(window.currentMovie.id)); }
 function renderWatchDownloads(over,ttl){
   const box=document.getElementById("downloadWatchBox"), x=window.currentMovie;

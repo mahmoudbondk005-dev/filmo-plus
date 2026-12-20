@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /rest/
+Disallow: /preview
 
 Sitemap: https://cimacima.online/sitemap.xml
 
