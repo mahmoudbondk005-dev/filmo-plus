@@ -535,7 +535,9 @@ function categoryPageHtml(html, cat, cats) {
     { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE + "/" },
     { "@type": "ListItem", position: 2, name: cat.name, item: url } ] };
   const links = cat.items.map(r => `<a href="${esc(itemPath(r))}" style="color:#ffb000;text-decoration:none;border:1px solid #202633;border-radius:10px;padding:6px 12px;font-size:14px">${esc(r.title)}</a>`).join("");
-  const section = `<section id="ssr-category" style="margin:24px 0"><h1 style="font-size:24px;margin:0 0 8px">${esc(cat.name)}</h1><p style="margin:0 0 14px;color:#c8ccd6">${esc(desc)}</p><nav aria-label="${esc(cat.name)}" style="display:flex;flex-wrap:wrap;gap:8px">${links}</nav></section>` + categoryNavHtml(cats.filter(c => c.slug !== cat.slug));
+  // للزائر: نعرض قائمة القسم بدل واجهة الرئيسية (نفس المحتوى الذي يراه جوجل)
+  const viewCss = `<style id="cima-category-view">#homePage>*:not(#ssr-category){display:none!important}#homePage>#ssr-category{display:block!important;margin:24px 0}footer{visibility:visible!important}</style>`;
+  const section = `${viewCss}<section id="ssr-category" style="margin:24px 0"><h1 style="font-size:24px;margin:0 0 8px">${esc(cat.name)}</h1><p style="margin:0 0 14px;color:#c8ccd6">${esc(desc)}</p><nav aria-label="${esc(cat.name)}" style="display:flex;flex-wrap:wrap;gap:8px">${links}</nav></section>` + categoryNavHtml(cats.filter(c => c.slug !== cat.slug));
   let out = html
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
