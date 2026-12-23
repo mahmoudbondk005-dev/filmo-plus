@@ -1,8 +1,11 @@
 const SUPABASE_URL = "https://axvibvssjizkrfdqlyow.supabase.co";
 const SUPABASE_KEY = "sb_publishable_72qMAroeSPFAMXfL2AoVQA_5RnDslsh";
 const SITE = "https://cimacima.online";
-// false = صفحات الحلقات noindex,follow وغير موجودة في الـ sitemap (تفهرس صفحة المسلسل فقط). اجعلها true لفهرسة الحلقات.
-const INDEX_EPISODES = false;
+// INDEX_EPISODES = true  -> صفحات الحلقات index,follow (قابلة للفهرسة).
+// SITEMAP_EPISODES = false -> لا نُدرج الحلقات في الـ sitemap الآن (نرسل صفحات الأفلام والمسلسلات فقط حتى تُفهرس).
+// الفصل بينهما مقصود: الفهرسة مسموحة، لكن إرسال آلاف روابط الحلقات قبل فهرسة صفحات المسلسلات يستهلك حصة الزحف.
+const INDEX_EPISODES = true;
+const SITEMAP_EPISODES = false;
 const SITEMAP_CHUNK = 10000;   // عدد الروابط في كل ملف sitemap (الحد الأقصى المسموح 50000)
 const HOME_LATEST = 48;        // عدد الأعمال المعروضة كروابط في الصفحة الرئيسية للزواحف
 
@@ -91,7 +94,7 @@ async function getMovie(id) {
   return sawOk ? null : undefined;
 }
 async function getAllRows() {
-  const ep = INDEX_EPISODES ? ",episodes" : "";
+  const ep = SITEMAP_EPISODES ? ",episodes" : "";
   const attempts = [
     { sel: "Id,title,category,created_at,updated_at" + ep, order: "Id.desc" },
     { sel: "Id,title,category,created_at" + ep, order: "Id.desc" },
@@ -274,7 +277,7 @@ function buildEntries(rows) {
   for (const row of rows) {
     if (row && (row.Id ?? row.id) != null && row.title) {
       entries.push({ p: itemPath(row), lm: lastmod(row) });
-      if (INDEX_EPISODES && isSeries(row.category)) {
+      if (SITEMAP_EPISODES && isSeries(row.category)) {
         for (const e of episodeUrlList(row)) entries.push({ p: e.p, lm: lastmod(row) });
       }
     }
@@ -294,7 +297,7 @@ function sitemapIndex(n) {
 // نخزّن قائمة الروابط في Cache API 10 دقائق حتى لا نسحب الجدول كله من Supabase مع كل طلب
 async function getEntriesCached(ctx) {
   const cache = caches.default;
-  const key = new Request(SITE + "/__cache/sitemap-entries-v3");
+  const key = new Request(SITE + "/__cache/sitemap-entries-v4");
   const hit = await cache.match(key);
   if (hit) { try { return await hit.json(); } catch (e) {} }
   const allRows = await getAllRows();

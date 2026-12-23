@@ -31,7 +31,8 @@ SEO:
 
 تحديثات SEO الأخيرة:
 - _worker.js فيه إعدادات في أعلى الملف:
-  INDEX_EPISODES = false  -> صفحات الحلقات noindex,follow وغير موجودة في sitemap (تفهرس صفحة المسلسل فقط). غيّرها إلى true لفهرسة الحلقات.
+  INDEX_EPISODES = true   -> صفحات الحلقات index,follow (قابلة للفهرسة). كانت false قبل 24 ديسمبر 2026.
+  SITEMAP_EPISODES = false -> الحلقات لا تُدرج في sitemap؛ يُرسل الأفلام والمسلسلات فقط حتى تُفهرس صفحات المسلسلات.
   SITEMAP_CHUNK = 10000   -> /sitemap.xml أصبح فهرس sitemap يشير إلى /sitemap-1.xml و /sitemap-2.xml ... (الحد الأقصى لكل ملف 50000 رابط).
   HOME_LATEST = 48        -> عدد روابط أحدث الأعمال المحقونة في الصفحة الرئيسية.
 - الصفحات المولدة والـ sitemap تُخزّن على حافة Cloudflare (Cache API) لمدة 5-10 دقائق، فأي تعديل في لوحة التحكم قد يظهر بعد دقائق.
