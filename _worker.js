@@ -255,8 +255,22 @@ function ssrBlock(row, extra) {
   const title = esc(row.title || "");
   const desc = esc(String(row.description || "").trim() || description(row));
   const img = String(row.poster_url || "").trim();
+  const series = isSeries(row.category);
   const meta = [row.category, row.year, row.duration, row.rating ? "تقييم " + row.rating : ""].filter(Boolean).map(esc).join(" • ");
-  return `<section id="ssr-seo" style="max-width:1100px;margin:16px auto;padding:16px;background:#0f1622;border:1px solid #202c3e;border-radius:16px;display:flex;gap:16px;align-items:flex-start"><div style="flex:1;min-width:0">${extra.crumbs ? breadcrumbHtml(extra.crumbs) : ""}<h1 style="margin:0 0 8px;font-size:24px">${title}</h1><p style="margin:0 0 8px;color:#a3a8b3">${meta}</p><p style="margin:0;line-height:1.9">${desc}</p>${isSeries(row.category) ? episodeNavHtml(row, "") : ""}${relatedHtml(extra.related)}</div>${img ? `<img src="${esc(img)}" alt="${title}" width="120" height="180" style="border-radius:12px;object-fit:cover;flex:0 0 auto">` : ""}</section>`;
+  // معلومات سريعة من نفس صف قاعدة البيانات (بدون أي استعلام إضافي)
+  const m = metaOf(row);
+  const facts = [];
+  if (row.year) facts.push(["سنة الإنتاج", String(row.year)]);
+  if (row.duration) facts.push([series ? "مدة الحلقة" : "مدة العرض", String(row.duration)]);
+  if (row.rating && String(row.rating) !== "—") facts.push(["التقييم", String(row.rating)]);
+  if (m.country) facts.push(["بلد الإنتاج", String(m.country)]);
+  if (m.genres) facts.push(["التصنيفات", String(m.genres)]);
+  if (m.quality) facts.push(["الجودة المتاحة", String(m.quality)]);
+  if (series) { let n = 0; try { n = episodeUrlList(row).length; } catch (e) {} if (n) facts.push(["عدد الحلقات", n + " حلقة"]); }
+  const cast = castNames(row, 10);
+  const factsHtml = facts.length ? `<ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0">` + facts.map(f => `<li style="border:1px solid #202c3e;border-radius:10px;padding:6px 12px;font-size:14px;color:#c8ccd6"><span style="color:#8b93a1">${esc(f[0])}:</span> ${esc(f[1])}</li>`).join("") + `</ul>` : "";
+  const castHtml = cast.length ? `<h2 style="margin:16px 0 8px;font-size:18px">أبطال ${series ? "المسلسل" : "الفيلم"}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">` + cast.map(n => `<span style="border:1px solid #202c3e;border-radius:10px;padding:6px 12px;font-size:14px;color:#a3a8b3">${esc(n)}</span>`).join("") + `</div>` : "";
+  return `<section id="ssr-seo" style="max-width:1100px;margin:16px auto;padding:16px;background:#0f1622;border:1px solid #202c3e;border-radius:16px;display:flex;gap:16px;align-items:flex-start"><div style="flex:1;min-width:0">${extra.crumbs ? breadcrumbHtml(extra.crumbs) : ""}<h1 style="margin:0 0 8px;font-size:24px">${title}</h1><p style="margin:0 0 8px;color:#a3a8b3">${meta}</p><p style="margin:0;line-height:1.9">${desc}</p>${factsHtml}${castHtml}${series ? episodeNavHtml(row, "") : ""}${relatedHtml(extra.related)}</div>${img ? `<img src="${esc(img)}" alt="${title}" width="120" height="180" style="border-radius:12px;object-fit:cover;flex:0 0 auto">` : ""}</section>`;
 }
 function injectSeo(html, row, url, extra) {
   extra = extra || {};
@@ -415,6 +429,10 @@ function smallPoster(url) {
   const u = String(url || "").trim();
   if (!u || /via\.placeholder\.com/.test(u)) return "";
   return u.replace(/(image\.tmdb\.org\/t\/p\/)(?:w\d+|original)(\/)/, "$1w185$2");
+}
+function metaOf(row) {
+  const item = parseEpisodesForWorker(row.episodes).find(x => x && x.__cimaMeta);
+  return (item && item.__cimaMeta) || {};
 }
 function castNames(row, limit) {
   const item = parseEpisodesForWorker(row.episodes).find(x => x && x.__cimaMeta);
