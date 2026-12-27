@@ -9,6 +9,32 @@ const SITEMAP_EPISODES = false;
 const SITEMAP_CHUNK = 10000;   // عدد الروابط في كل ملف sitemap (الحد الأقصى المسموح 50000)
 const HOME_LATEST = 48;        // عدد الأعمال المعروضة كروابط في الصفحة الرئيسية للزواحف
 
+// ===== جلب من Supabase بمهلة قصيرة: لا نعلّق الطلب إذا تعطّل الاتصال =====
+const SB_TIMEOUT = 2500;
+async function sbfetch(input, init) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, SB_TIMEOUT);
+  try { return await fetch(input, Object.assign({}, init, { signal: ctrl.signal })); }
+  finally { clearTimeout(t); }
+}
+// ===== نسخة احتياطية طويلة الأجل: تُستخدم لو فشل Supabase بدل صفحة 503 =====
+function fbKey(request) { const u = new URL(request.url); return new Request(SITE + "/__fb" + u.pathname + u.search); }
+async function putFallback(ctx, request, html) {
+  try {
+    const copy = new Response(html, { status: 200, headers: { "content-type": "text/html; charset=UTF-8", "cache-control": "public, max-age=86400" } });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(fbKey(request), copy)); else await caches.default.put(fbKey(request), copy);
+  } catch (e) {}
+}
+async function getFallback(request) {
+  try {
+    const hit = await caches.default.match(fbKey(request));
+    if (hit) {
+      const body = await hit.text();
+      return new Response(body, { status: 200, headers: { "content-type": "text/html; charset=UTF-8", "cache-control": "public, max-age=60", "x-cima-fallback": "1" } });
+    }
+  } catch (e) {}
+  return null;
+}
 function headers() {
   return { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY };
 }
@@ -85,7 +111,7 @@ async function getMovie(id) {
   let sawOk = false;
   for (const key of ["Id", "id"]) {
     const url = `${SUPABASE_URL}/rest/v1/movies?select=*&${key}=eq.${encodeURIComponent(id)}&limit=1`;
-    const r = await fetch(url, { headers: headers() });
+    const r = await sbfetch(url, { headers: headers() });
     if (!r.ok) continue;
     sawOk = true;
     const data = await r.json();
@@ -111,7 +137,7 @@ async function getAllRows() {
     let ok = true;
     for (;;) {
       const url = `${SUPABASE_URL}/rest/v1/movies?select=${at.sel}${at.order ? "&order=" + at.order : ""}&limit=${page}&offset=${start}`;
-      const r = await fetch(url, { headers: headers() });
+      const r = await sbfetch(url, { headers: headers() });
       if (!r.ok) { ok = false; break; }
       const data = await r.json();
       if (!Array.isArray(data) || !data.length) break;
@@ -147,7 +173,7 @@ async function getRelated(row) {
     if (!cat) return [];
     for (const key of ["Id", "id"]) {
       const url = `${SUPABASE_URL}/rest/v1/movies?select=${key},title,category&category=eq.${encodeURIComponent(cat)}&${key}=neq.${encodeURIComponent(id)}&order=${key}.desc&limit=12`;
-      const r = await fetch(url, { headers: headers() });
+      const r = await sbfetch(url, { headers: headers() });
       if (!r.ok) continue;
       const data = await r.json();
       if (Array.isArray(data)) return data.filter(x => x && x.title);
@@ -255,7 +281,8 @@ function injectSeo(html, row, url, extra) {
   if (actors.length) data.actor = actors.map(n => ({ "@type": "Person", "name": n }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const meta = `\n<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n<link rel="canonical" href="${esc(url)}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="سيما سيما">\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(desc)}">\n<meta property="og:url" content="${esc(url)}">${image ? `\n<meta property="og:image" content="${esc(image)}">` : ""}\n<script type="application/ld+json">${json}</script>\n<script type="application/ld+json">${breadcrumbJson(crumbs)}</script>`;
-  return html.replace(/<title>[\s\S]*?<\/title>/i, "").replace(/<meta name="description"[^>]*>/i, "").replace(/<link rel="canonical"[^>]*>/i, "").replace(/<meta property="og:(type|site_name|title|description|url|image)"[^>]*>/gi, "").replace("</head>", meta + "\n<style>body:has(#details[style*=\"display: block\"]) #ssr-seo{display:none!important}body:has(#ssr-seo) #details:not([style*=\"display: block\"]){display:none!important}body:has(#ssr-seo) footer{visibility:hidden}body:has(#details[style*=\"display: block\"]) footer{visibility:visible}</style><noscript><style>footer{visibility:visible!important}</style></noscript>\n</head>").replace('<div id="details"', () => ssrBlock(row, { related: extra.related, crumbs }) + '<div id="details"').replace('<footer', () => aboutHtml(row, extra.related) + editorialHtml(row) + '<footer');
+  html = html.replace(/<h1>الأفلام والمسلسلات في مكان واحد<\/h1>/, '<h2 class="hero-title">الأفلام والمسلسلات في مكان واحد</h2>');
+  return html.replace(/<title>[\s\S]*?<\/title>/i, "").replace(/<meta name="description"[^>]*>/i, "").replace(/<link rel="canonical"[^>]*>/i, "").replace(/<meta property="og:(type|site_name|title|description|url|image)"[^>]*>/gi, "").replace("</head>", meta + "\n<style>body:has(#ssr-seo) #details:not([style*=\"display: block\"]){display:none!important}body:has(#details[style*=\"display: block\"]) #dtitle{display:none!important}body:has(#ssr-seo) footer{visibility:hidden}body:has(#details[style*=\"display: block\"]) footer{visibility:visible}.hero .hero-title{font-size:36px;margin:0 0 12px;font-weight:700;line-height:1.25}@media(max-width:600px){.hero .hero-title{font-size:26px}}</style><noscript><style>footer{visibility:visible!important}</style></noscript>\n</head>").replace('<div id="details"', () => ssrBlock(row, { related: extra.related, crumbs }) + '<div id="details"').replace('<footer', () => aboutHtml(row, extra.related) + editorialHtml(row) + '<footer');
 }
 async function loadHtml(env, url, request, paths) {
   for (const p of paths) {
@@ -330,7 +357,7 @@ async function getLatest(limit) {
     { sel: "*", order: "" }
   ];
   for (const at of attempts) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/movies?select=${at.sel}${at.order ? "&order=" + at.order : ""}&limit=${limit}`, { headers: headers() });
+    const r = await sbfetch(`${SUPABASE_URL}/rest/v1/movies?select=${at.sel}${at.order ? "&order=" + at.order : ""}&limit=${limit}`, { headers: headers() });
     if (!r.ok) continue;
     const data = await r.json();
     if (Array.isArray(data)) return data.filter(x => x && x.title && (x.Id ?? x.id) != null);
@@ -635,7 +662,7 @@ export default {
         const row = await getMovie(id);
         if (row === null) return notFound(env, url, request);
         // قاعدة البيانات غير متاحة مؤقتًا: 503 بدل 404 حتى لا تُحذف الصفحة من الفهرس
-        if (row === undefined) return unavailable(env, url, request, ["/watch", "/", "/index.html"]);
+        if (row === undefined) { const fb = await getFallback(request); if (fb) return fb; return unavailable(env, url, request, ["/watch", "/", "/index.html"]); }
         if (!row.title || !isSeries(row.category)) return notFound(env, url, request);
         const seasonNumber = Number(episodeMatch[2] || 0);
         const episodeNumber = Number(episodeMatch[3]);
@@ -651,6 +678,7 @@ export default {
         if (!page) return env.ASSETS.fetch(request);
         const related = await getRelated(row);
         const html = injectEpisodeSeo(await page.text(), row, SITE + canonical, info, { related });
+        await putFallback(ctx, request, html);
         return cacheAndReturn(ctx, request, new Response(html, { status: 200, headers: HTML_OK }));
       }
       if (/^\/(movie|series)\//i.test(p)) {
@@ -661,7 +689,7 @@ export default {
         const row = await getMovie(id);
         if (row === null) return notFound(env, url, request);
         // قاعدة البيانات غير متاحة مؤقتًا: 503 (الزاحف يعيد المحاولة) بدل صفحة 200 عامة بلا SEO
-        if (row === undefined) return unavailable(env, url, request, ["/watch", "/", "/index.html"]);
+        if (row === undefined) { const fb = await getFallback(request); if (fb) return fb; return unavailable(env, url, request, ["/watch", "/", "/index.html"]); }
         if (row.title) {
           const canon = itemPath(row);
           let same = false;
@@ -680,6 +708,7 @@ export default {
           html = html.replace(/<head[^>]*>/i, mm => mm + fix);
       if (mergedWatch) html = html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index,follow">');
         }
+        await putFallback(ctx, request, html);
         return cacheAndReturn(ctx, request, new Response(html, { status: 200, headers: HTML_OK }));
       }
       // الروابط القديمة /movie.html?movie=ID تتحول نهائيًا (301) للرابط الأساسي
