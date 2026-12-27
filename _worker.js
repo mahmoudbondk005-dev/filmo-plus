@@ -596,6 +596,7 @@ function categoryPageHtml(html, cat, cats) {
   const introHtml = intro ? `<p style="margin:0 0 14px;line-height:1.95;color:#c8ccd6">${esc(intro)}</p>` : "";
   const section = `${viewCss}<section id="ssr-category" style="margin:24px 0"><h1 style="font-size:24px;margin:0 0 8px">${esc(cat.name)}</h1><p style="margin:0 0 14px;color:#c8ccd6">${esc(desc)}</p>${introHtml}<nav aria-label="${esc(cat.name)}" style="display:flex;flex-wrap:wrap;gap:8px">${links}</nav></section>` + categoryNavHtml(cats.filter(c => c.slug !== cat.slug));
   let out = html
+    .replace(/<h1>الأفلام والمسلسلات في مكان واحد<\/h1>/, '<h2 class="hero-title">الأفلام والمسلسلات في مكان واحد</h2>')
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${esc(url)}">`)
