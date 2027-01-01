@@ -568,38 +568,18 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 .ep-info .ei-more:hover{color:#ffb000}
 </style>
 <style>
-/* صفحة المشاهدة: شريط علوي رفيع (لوجو + رجوع) ثم البوستر */
-body.page-watch header nav{padding:4px 10px!important;gap:0!important}
-body.page-watch header .topbar{min-height:44px!important;grid-template-columns:40px 1fr 40px!important;gap:4px!important}
-body.page-watch header .logo-ar{display:none!important}
-body.page-watch header .logo-en{font-size:22px!important;line-height:1!important}
-body.page-watch header .hb{width:38px!important;height:38px!important}
-body.page-watch header .hb-menu,
-body.page-watch header .search,
-body.page-watch header #menuPanel{display:none!important}
-/* لا شيء فوق البوستر غير الشريط: إخفاء رابط الرجوع القديم بتاع الموقع */
-body.page-watch #watchBack{display:none!important}
 /* بعد ما يشتغل الجافاسكريبت وتترسم بطاقة العمل، نخفي بطاقة الـSEO المكررة فوقها */
 body.page-watch:has(#details[style*="display: block"]) #ssr-seo{display:none!important}
 body.page-watch:has(#details[style*="display: block"]) #details #dtitle{display:block!important}
 body.page-watch:has(#details[style*="display: block"]) #details #dtags{display:flex!important}
 </style>
-<script>
-/* رجوع: للصفحة السابقة لو جينا من الموقع، وإلا للرئيسية */
-function watchGoBack(){
-  try{
-    if(document.referrer && document.referrer.indexOf(location.origin)===0 && history.length>1){ history.back(); return; }
-  }catch(e){}
-  location.href="/";
-}
-</script>
 </head>
 <body class="page-watch">
 <noscript><p style="padding:20px;text-align:center">فعّل JavaScript لتصفّح الأفلام والمسلسلات.</p></noscript>
 <header>
 <nav>
   <div class="topbar">
-    <button class="hb hb-back" type="button" aria-label="رجوع" onclick="watchGoBack()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hb hb-more" type="button" aria-label="بحث" onclick="toggleSearch()"><svg class="i-dots" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button>
     <div class="logo" onclick="home()" role="link" tabindex="0"><span class="logo-en">Cima Cima</span><span class="logo-ar">مشاهدة أفلام ومسلسلات</span></div>
     <button class="hb hb-menu" type="button" aria-label="تصفح الأقسام" onclick="toggleMenu()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   </div>
