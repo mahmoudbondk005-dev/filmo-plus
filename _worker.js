@@ -7,7 +7,115 @@ const SITE = "https://cimacima.online";
 const INDEX_EPISODES = true;
 const SITEMAP_EPISODES = false;
 const SITEMAP_CHUNK = 10000;   // عدد الروابط في كل ملف sitemap (الحد الأقصى المسموح 50000)
-const HOME_LATEST = 48;        // عدد الأعمال المعروضة كروابط في الصفحة الرئيسية للزواحف
+const HOME_LATEST = 48;
+
+// ===== دليل مسلسلات رمضان 2027 (صفحات دليل ثابتة داخل الوركر، لا تعتمد على قاعدة البيانات) =====
+const RAMADAN_START = "2027-02-08";
+const RAMADAN = [{"slug":"عشماوي","title":"عشماوي","country":"مصري","cast":["محمد رمضان","باسم سمرة","يسرا اللوزي","محمد عبدالحافظ","إسعاد يونس","سيرين عبد النور"],"story":"تدور الأحداث حول «خليفة» الملقب بـ«عشماوي»، وهو منفذ لأحكام الإعدام في مصلحة السجون وأب لثلاث بنات، يعيش حياة هادئة قبل أن تقلبها أزمة عائلية مفاجئة. تتصاعد الأحداث عندما يُتهم أحد أفراد عائلته في قضية معقدة، ليجد خليفة نفسه في صراع مليء بالتشويق والإثارة.","platform":"MBC مصر وشاهد","episodes":"30","poster":"https://image.tmdb.org/t/p/w500/gBW6oWNpAjsB9LawBPYUx0dfmbP.jpg","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"الأمير","title":"الأمير","country":"مصري","cast":["أحمد عز","أمينة خليل","سامي الشيخ","توبا بويوكستون","بيدرو ألونسو"],"story":"في أجواء من الأكشن والتشويق السياسي، يتابع المسلسل قصة ضابط مصري يتسلل إلى عالم الإرهاب الدولي بعد انتحاله هوية أحد أخطر المطلوبين عالميًا، فيجد نفسه وسط مؤامرات معقدة وسباق محموم لمنع كارثة وشيكة.","platform":"شاهد","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"حليمة-جبران","title":"حليمة جبران","country":"مصري","cast":["مي عمر","بيومي فؤاد","علاء مرسي","سيد رجب","إنجي المقدم"],"story":"تتعرض حليمة لسلسلة من الأزمات والصدمات القاسية، أبرزها حادثة اعتداء تتحول إلى قضية رأي عام وتشعل منصات التواصل الاجتماعي. وبين الألم النفسي والضغوط المجتمعية، تبدأ رحلة علاج شاقة في محاولة لتجاوز آثار التجربة واستعادة حياتها الطبيعية، قبل أن تدخل مرحلة جديدة عنوانها المواجهة وعدم التنازل عن حقوقها.","platform":"شاهد","episodes":"","poster":"https://image.tmdb.org/t/p/w500/498IRfFs9X3Bj0RYMVvpE3laV88.jpg","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"المداح-ج7-أسطورة-السبعة","title":"المداح ج7: أسطورة السبعة","country":"مصري","cast":["حمادة هلال","فتحي عبدالوهاب","هبة مجدي","خالد سرحان"],"story":"تستمر رحلة صابر المداح في مواجهة قوى الشر والعالم الخفي، حيث يجد نفسه أمام صراعات جديدة تجمع بين عالم الجن والقوى الخارقة والتطور التكنولوجي. وتتداخل الأحداث الرقمية مع الأسرار الغامضة والمواجهات الروحانية، ليخوض صابر تحديات غير تقليدية تكشف عن مفاجآت وأسرار جديدة.","platform":"شاهد","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"17-متر","title":"17 متر","country":"مصري","cast":["هشام ماجد","دنيا سامي","هنادي مهنا","محمد عبدالرحمن"],"story":"ينطلق فريق من الشخصيات الغريبة في مغامرة مليئة بالمفاجآت والمواقف الكوميدية، بحثًا عن كنز مدفون، لكن الطريق إليه يحمل تحديات غير متوقعة.","platform":"شاهد","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"سلطان-الديب","title":"سلطان الديب","country":"مصري","cast":["أحمد العوضي","رانيا يوسف","سوسن بدر","يارا السكري"],"story":"يرث سلطان عن والده عالمًا مليئًا بالأموال والنفوذ والعداوات، ليجد نفسه وسط صراعات شرسة مع شقيقه والعصابات من أجل السلطة واسترداد حقوقه. وبين الانتقام والخطر، يعيش سلطان قصة حب مع «دهب»، في رحلة مليئة بالصراعات العائلية.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"في السينما","u":"https://felcinema.com/beit/ramadan"}]},{"slug":"بين-الشك-واليقين","title":"بين الشك واليقين","country":"مصري","cast":["حمزة العيلي","أشرف عبدالباقي","فدوى عابد","مراد مكرم"],"story":"عمل درامي يتناول سيرة الفيلسوف والكاتب الكبير الدكتور مصطفى محمود.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"في السينما","u":"https://felcinema.com/beit/ramadan"}]},{"slug":"القناع","title":"القناع","country":"مصري","cast":["ياسر جلال","خالد سليم","بسمة","هيدي كرم"],"story":"طبيب نفسي يواجه سلسلة من الوقائع الغامضة وغير المفهومة، قبل أن يجد نفسه في رحلة بحث عن تفسيرات منطقية لما يحيط به من أحداث غير مألوفة.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"كوارتر","u":"https://kwarter.com/ramadan-2027"}]},{"slug":"180","title":"180","country":"مصري","cast":["عمرو يوسف","ميرنا نور الدين","محمد لطفي","أمير المصري"],"story":"تدور أحداث المسلسل حول حياة رجال الدفاع المدني، وما يواجهونه من مخاطر وتحديات أثناء أداء مهامهم، مسلطًا الضوء على شجاعتهم وتضحياتهم في إنقاذ الأرواح وحماية المجتمع.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"},{"n":"كوارتر","u":"https://kwarter.com/ramadan-2027"}]},{"slug":"تروما","title":"تروما","country":"مصري","cast":["هاني سلامة","درة","ماجد المصري","محمد القس"],"story":"في إطار درامي تشويقي، تدور الأحداث حول طبيب نفسي يُدعى (سليمان)، يعمل في إحدى المستشفيات ويواجه العديد من المواقف والأحداث داخل المستشفى مع مرضاه.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"المصحة","title":"المصحة","country":"مصري","cast":["وفاء عامر","سارة سلامة","عمرو عبدالجليل","ناصر سيف"],"story":"صراع محتدم بين ضرتين تجمعهما إرث مستشفى للأمراض النفسية والعصبية، بمشاركة ابنة إحداهما، لتبدأ سلسلة من المواجهات والأسرار الغامضة داخل المستشفى، وسط أجواء من الغموض والتشويق.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"قلب-شمس","title":"قلب شمس","country":"مصري","cast":["يسرا","محمد سامي","درة","إنجي المقدم"],"story":"مدرس نزيه يرفض الانصياع لظاهرة الدروس الخصوصية، ويقرر محاربة مافيا التعليم، ليجد نفسه في مواجهة صراعات وأزمات تهدد استقراره، بينما تقف والدته بجانبه وتسانده في رحلته.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"مصلحة-الزواجات","title":"مصلحة الزواجات","country":"مصري","cast":["شيكو","سيد رجب","حمدي الميرغني","سوسن بدر","نسرين أمين"],"story":"","platform":"شاهد","episodes":"","poster":"","src":[{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"فرق-شاسع","title":"فرق شاسع","country":"مصري","cast":["مي عز الدين","ميشيل ميلاد بيشاي","خالد كمال","لبنى ونس","نهى عابدين"],"story":"","platform":"شاهد","episodes":"","poster":"","src":[{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"قريب-غريب","title":"قريب غريب","country":"مصري","cast":["دياب","أسماء أبو اليزيد"],"story":"","platform":"شاهد","episodes":"","poster":"","src":[{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"من-حبي-فيك","title":"من حبي فيك","country":"مصري","cast":["هنا الزاهد","أحمد عبد الوهاب","جهاد حسام الدين","صفاء الطوخي"],"story":"","platform":"شاهد","episodes":"","poster":"","src":[{"n":"ليالينا","u":"https://www.layalina.com/%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%B9%D9%84%D9%89-%D8%B4%D8%A7%D9%87%D8%AF-25-%D8%B9%D9%85%D9%84%D8%A7%D9%8B-%D9%88%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-904080.html"}]},{"slug":"تحت-الأرض-ج2-جرد-حساب","title":"تحت الأرض ج2: جرد حساب","country":"سوري","cast":["سامر المصري","كارمن لبس","سلافة معمار","أحمد الأحمد"],"story":"تعود الأحداث بعد نهاية الموسم الأول الدرامية والمأساوية، لتُعيد فتح الصراعات داخل سوق التتن وعائلة الصافي وغيرها من الشخصيات الفاعلة. تتشابك المصالح والمنافع، وتبرز تحالفات وخيانات جديدة، بينما يواجه عزام ومروان وعامر الصافي معارك جديدة تتطلب جرد حساب حقيقي لكل ما حدث في الماضي.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"العاصي","title":"العاصي","country":"سوري","cast":["بسام كوسا","سلوم حداد","يارا صبري","فادي صبيح"],"story":"يستعرض العمل تحولات طويلة وحرجة في تاريخ سوريا الحديث، من ذروة الثمانينيات ومجزرة حماة 1982 مرورًا بأحداث سياسية واجتماعية مهمة وصولًا إلى انعكاسات تلك الأحداث على المجتمع عبر عقود.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"عيلة-تعمل-عمايل","title":"عيلة تعمل عمايل","country":"سوري","cast":["محمد ثروت","أندريه سكاف","مي سليم","رائد مشرف"],"story":"تدور أحداث العمل في إطار كوميدي حول عائلة مصرية تصل إلى دمشق للمطالبة بحقها في إرث داخل منزل عربي قديم، فتفاجأ بأن المنزل تقيم فيه عائلة سورية منذ سنوات.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"أعز-الناس","title":"أعز الناس","country":"سوري","cast":["باسم ياخور","ديما بياعة","إيهاب شعبان","نبال الجزائري"],"story":"يتناول العمل حياة عدة شخصيات: نجيب المهندس الذي يواجه أزمات مهنية وعائلية تهدد استقرار حياته، وليلى الأم التي تخوض تحديات في علاقتها بابنتها، ورولا المحامية التي تقودها أسرار الماضي إلى إعادة اكتشاف عائلتها ووالدها، في إطار يرصد تعقيدات العلاقات الأسرية.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]},{"slug":"ما-اختلفنا-ج4","title":"ما اختلفنا ج4","country":"سوري","cast":["باسم ياخور","يارا صبري","أحمد الأحمد","محمد خير الجراح"],"story":"يواصل الجزء الرابع تقديم أكثر من 100 لوحة كوميدية منفصلة ترصد تفاصيل الحياة اليومية وتناقضات المجتمع، من خلال مواقف ساخرة تتناول قضايا الفقر والبطالة والفساد والسلطة والغربة، إلى جانب العلاقات الزوجية والغيرة ومشكلات العمل.","platform":"","episodes":"","poster":"","src":[{"n":"elCinema","u":"https://elcinema.com/ramadan/2027/"}]}];
+const RAMADAN_BY_SLUG = new Map(RAMADAN.map(s => [s.slug, s]));
+const RAMADAN_HUB = "/ramadan-2027";
+const RAMADAN_CRUMB = "مسلسلات رمضان 2027";
+function ramadanPath(slug) { return RAMADAN_HUB + "/" + encodeURIComponent(slug); }
+function ramadanSitemapEntries() { return [{ p: RAMADAN_HUB, lm: "" }].concat(RAMADAN.map(s => ({ p: ramadanPath(s.slug), lm: "" }))); }
+
+function ramadanPosterBox(s, h) {
+  const st = `width:100%;aspect-ratio:2/3;border-radius:12px;display:block;background:#151c29;object-fit:cover;`;
+  if (s.poster) return `<img src="${esc(s.poster)}" alt="بوستر ${esc(s.title)}" loading="lazy" style="${st}">`;
+  const fs = h ? "26px" : "15px";
+  return `<div style="${st}display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;background:linear-gradient(160deg,#1b2437,#0e1420);color:#ffb000;font-weight:700;font-size:${fs};line-height:1.4">${esc(s.title)}</div>`;
+}
+function ramadanCard(s) {
+  const meta = [s.country, s.platform].filter(Boolean).join(" · ");
+  return `<a href="${esc(ramadanPath(s.slug))}" style="display:block;text-decoration:none;color:inherit;background:#0f1622;border:1px solid #1e2836;border-radius:14px;padding:10px">
+${ramadanPosterBox(s, false)}
+<div style="margin-top:8px;font-size:14px;font-weight:700;color:#f2f4f8;line-height:1.5">${esc(s.title)}</div>
+<div style="margin-top:4px;font-size:12px;color:#8b93a7">${esc(meta || "لم تُعلن القناة بعد")}</div></a>`;
+}
+function ramadanGroup(country, label) {
+  const items = RAMADAN.filter(s => s.country === country);
+  if (!items.length) return "";
+  return `<h2 style="font-size:19px;margin:26px 0 12px;color:#f2f4f8">${esc(label)} <span style="color:#8b93a7;font-size:14px;font-weight:400">(${items.length})</span></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${items.map(ramadanCard).join("")}</div>`;
+}
+function ramadanInject(html, o) {
+  const css = `<style id="cima-ramadan">#homePage>*:not(#ssr-ramadan){display:none!important}#homePage>#ssr-ramadan{display:block!important;margin:12px 0}footer{visibility:visible!important}</style>`;
+  const section = css + `<section id="ssr-ramadan" dir="rtl" style="color:#e8ebf2;line-height:1.9">${o.body}</section>`;
+  let out = html
+    .replace(/<h1>الأفلام والمسلسلات في مكان واحد<\/h1>/, '<h2 class="hero-title">الأفلام والمسلسلات في مكان واحد</h2>')
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(o.title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(o.desc)}">`)
+    .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${esc(o.url)}">`)
+    .replace(/<meta property="og:title"[^>]*>/, () => `<meta property="og:title" content="${esc(o.title)}">`)
+    .replace(/<meta property="og:description"[^>]*>/, () => `<meta property="og:description" content="${esc(o.desc)}">`)
+    .replace(/<meta property="og:url"[^>]*>/, () => `<meta property="og:url" content="${esc(o.url)}">`)
+    .replace(/<script type="application\/ld\+json" id="ld-site">[\s\S]*?<\/script>/, () => o.ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join(""));
+  if (o.image) out = out.replace(/<meta property="og:image"[^>]*>/, () => `<meta property="og:image" content="${esc(o.image)}">`);
+  return out.replace("</main>", () => section + "</main>");
+}
+function ramadanHubHtml(html, latest) {
+  const url = SITE + RAMADAN_HUB;
+  const title = "مسلسلات رمضان 2027: القائمة الكاملة وأبطالها والقنوات | سيما سيما";
+  const desc = trimText("دليل مسلسلات رمضان 2027 على سيما سيما: " + RAMADAN.length + " مسلسلًا مصريًا وسوريًا معلنًا حتى الآن، بأبطالها وقصتها والقناة أو المنصة التي تُعرض عليها، محدث مع كل إعلان.", 160);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "CollectionPage", name: "مسلسلات رمضان 2027", url, inLanguage: "ar",
+      isPartOf: { "@type": "WebSite", name: "سيما سيما", url: SITE + "/" },
+      mainEntity: { "@type": "ItemList", numberOfItems: RAMADAN.length,
+        itemListElement: RAMADAN.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + ramadanPath(s.slug), name: s.title })) } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: RAMADAN_CRUMB, item: url } ] }
+  ];
+  const latestLinks = (latest || []).slice(0, 12).map(r => `<a href="${esc(itemPath(r))}" style="color:#ffb000;text-decoration:none;border:1px solid #202633;border-radius:10px;padding:6px 12px;font-size:14px">${esc(r.title)}</a>`).join("");
+  const body = `
+<nav aria-label="المسار" style="font-size:13px;color:#8b93a7;margin-bottom:10px"><a href="/" style="color:#ffb000;text-decoration:none">الرئيسية</a> <span>›</span> <span style="color:#c8ccd6">${esc(RAMADAN_CRUMB)}</span></nav>
+<h1 style="font-size:26px;margin:0 0 10px;color:#fff">مسلسلات رمضان 2027</h1>
+<p style="margin:0 0 10px;color:#c8ccd6">يبدأ شهر رمضان 1448 هجريًا يوم الاثنين 8 فبراير 2027 فلكيًا، ويتحدد رسميًا برؤية الهلال. جمعنا في هذه الصفحة المسلسلات المصرية والسورية المعلنة رسميًا حتى الآن، مع الأبطال والقصة والقناة أو المنصة التي تُعرض عليها، ونضيف كل عمل جديد فور إعلانه.</p>
+<p style="margin:0 0 16px;color:#8b93a7;font-size:14px">عدد الأعمال المعلنة في الدليل: ${RAMADAN.length} مسلسلًا. مواعيد العرض والقنوات الناقلة لبعض الأعمال لم تُعلن بعد، ونذكر ذلك صراحة بدل التخمين.</p>
+${ramadanGroup("مصري", "مسلسلات رمضان 2027 المصرية")}
+${ramadanGroup("سوري", "مسلسلات رمضان 2027 السورية")}
+${latestLinks ? `<h2 style="font-size:19px;margin:28px 0 12px;color:#f2f4f8">أعمال تتابعها الآن على سيما سيما</h2><nav aria-label="أحدث الأعمال" style="display:flex;flex-wrap:wrap;gap:8px">${latestLinks}</nav>` : ""}`;
+  return ramadanInject(html, { title, desc, url, image: "", ld, body });
+}
+function ramadanSeriesHtml(html, s) {
+  const url = SITE + ramadanPath(s.slug);
+  const title = `${s.title} (رمضان 2027): الأبطال والقصة والقناة | سيما سيما`;
+  const desc = trimText((s.story ? s.story : `${s.title} من مسلسلات رمضان 2027، بطولة ${s.cast.join("، ")}.`) + (s.platform ? ` يُعرض على ${s.platform}.` : " لم تُعلن القناة بعد."), 160);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "TVSeries", name: s.title, url, inLanguage: "ar",
+      description: s.story || `${s.title} من مسلسلات رمضان 2027`,
+      actor: s.cast.map(n => ({ "@type": "Person", name: n })), genre: "دراما",
+      partOfSeries: { "@type": "CreativeWorkSeries", name: "مسلسلات رمضان 2027" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: RAMADAN_CRUMB, item: SITE + RAMADAN_HUB },
+      { "@type": "ListItem", position: 3, name: s.title, item: url } ] }
+  ];
+  if (s.poster) ld[0].image = s.poster;
+  const chip = (t, gold) => `<span style="display:inline-block;border:1px solid ${gold ? "#3a2c10" : "#1e2836"};background:${gold ? "#1d1607" : "#121a26"};color:${gold ? "#ffb000" : "#c8ccd6"};border-radius:999px;padding:4px 12px;font-size:13px">${esc(t)}</span>`;
+  const chips = [s.country, s.platform || "القناة لم تُعلن بعد", s.episodes ? s.episodes + " حلقة" : "", "رمضان 2027"].filter(Boolean).map(c => chip(c, c === (s.platform || "القناة لم تُعلن بعد"))).join(" ");
+  const others = RAMADAN.filter(x => x.slug !== s.slug && x.country === s.country).slice(0, 6);
+  const srcLinks = s.src.map(x => `<a href="${esc(x.u)}" target="_blank" rel="nofollow noopener" style="color:#8b93a7;text-decoration:none;border-bottom:1px dotted #3a4356">${esc(x.n)}</a>`).join(" · ");
+  const body = `
+<nav aria-label="المسار" style="font-size:13px;color:#8b93a7;margin-bottom:10px"><a href="/" style="color:#ffb000;text-decoration:none">الرئيسية</a> <span>›</span> <a href="${esc(RAMADAN_HUB)}" style="color:#ffb000;text-decoration:none">${esc(RAMADAN_CRUMB)}</a> <span>›</span> <span style="color:#c8ccd6">${esc(s.title)}</span></nav>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:0 0 168px;max-width:168px">${ramadanPosterBox(s, true)}</div>
+<div style="flex:1 1 240px;min-width:200px">
+<h1 style="font-size:24px;margin:0 0 10px;color:#fff">${esc(s.title)}</h1>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${chips}</div>
+<h2 style="font-size:16px;margin:0 0 6px;color:#f2f4f8">القصة</h2>
+<p style="margin:0 0 14px;color:#c8ccd6">${s.story ? esc(s.story) : "لم تُعلن قصة العمل بعد."}</p>
+<h2 style="font-size:16px;margin:0 0 6px;color:#f2f4f8">الأبطال</h2>
+<p style="margin:0 0 14px;color:#c8ccd6">${esc(s.cast.join("، "))}</p>
+<h2 style="font-size:16px;margin:0 0 6px;color:#f2f4f8">القناة وموعد العرض</h2>
+<p style="margin:0 0 14px;color:#c8ccd6">${s.platform ? "يُعرض على " + esc(s.platform) + "." : "لم تُعلن القناة أو المنصة بعد."} موعد العرض لم يُعلن بعد؛ القنوات تعلن مواعيدها قبل رمضان بأيام، وسنضيفه هنا فور نشره.</p>
+</div></div>
+<h2 style="font-size:16px;margin:18px 0 8px;color:#f2f4f8">مسلسلات رمضان 2027 أخرى</h2>
+<nav aria-label="مسلسلات أخرى" style="display:flex;flex-wrap:wrap;gap:8px"><a href="${esc(RAMADAN_HUB)}" style="color:#ffb000;text-decoration:none;border:1px solid #202633;border-radius:10px;padding:6px 12px;font-size:14px">كل مسلسلات رمضان 2027</a>${others.map(o => `<a href="${esc(ramadanPath(o.slug))}" style="color:#ffb000;text-decoration:none;border:1px solid #202633;border-radius:10px;padding:6px 12px;font-size:14px">${esc(o.title)}</a>`).join("")}</nav>
+<p style="margin:18px 0 0;font-size:12px;color:#8b93a7">المصادر: ${srcLinks}</p>`;
+  return ramadanInject(html, { title, desc, url, image: s.poster || "", ld, body });
+}
+
+        // عدد الأعمال المعروضة كروابط في الصفحة الرئيسية للزواحف
 
 // ===== جلب من Supabase بمهلة قصيرة: لا نعلّق الطلب إذا تعطّل الاتصال =====
 const SB_TIMEOUT = 2500;
@@ -353,6 +461,7 @@ async function handleSitemap(url, ctx) {
   let list;
   try { list = await getEntriesCached(ctx); }
   catch (e) { return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "content-type": "text/plain; charset=UTF-8", "retry-after": "300" } }); }
+  try { list = list.concat(ramadanSitemapEntries()); } catch (e) {}
   const total = Math.max(1, Math.ceil(list.length / SITEMAP_CHUNK));
   if (url.pathname === "/sitemap.xml") return new Response(sitemapIndex(total), { headers: XML_HEADERS });
   const m = url.pathname.match(/^\/sitemap-(\d+)\.xml$/);
@@ -673,6 +782,26 @@ export default {
           // أي خطأ غير متوقع في صفحة التصنيف: 503 مؤقتة (الزاحف يعيد المحاولة) وليس 404
           return unavailable(env, url, request, ["/", "/index.html"]);
         }
+      }
+
+      // ===== دليل مسلسلات رمضان 2027 =====
+      if (isGet && (p === RAMADAN_HUB || p === RAMADAN_HUB + "/" || p.indexOf(RAMADAN_HUB + "/") === 0)) {
+        const rpage = await loadHtml(env, url, request, ["/", "/index.html"]);
+        if (!rpage) return env.ASSETS.fetch(request);
+        const rbase = await rpage.text();
+        const rrest = p.slice(RAMADAN_HUB.length).replace(/^\/+|\/+$/g, "");
+        if (!rrest) {
+          let rlatest = [];
+          try { rlatest = await getLatest(12); } catch (e) {}
+          return new Response(ramadanHubHtml(rbase, rlatest), { status: 200, headers: HTML_OK });
+        }
+        let rslug = "";
+        try { rslug = decodeURIComponent(rrest); } catch (e) { return notFound(env, url, request); }
+        const rser = RAMADAN_BY_SLUG.get(rslug);
+        if (!rser) return notFound(env, url, request);
+        const rcanon = ramadanPath(rser.slug);
+        if (p !== rcanon) return redirect301(rcanon);
+        return new Response(ramadanSeriesHtml(rbase, rser), { status: 200, headers: HTML_OK });
       }
 
       const cacheable = isGet && /^\/(movie|series)\//i.test(p);
