@@ -572,7 +572,28 @@ header .logo{justify-self:center;display:flex;flex-direction:column;align-items:
 body.page-watch:has(#details[style*="display: block"]) #ssr-seo{display:none!important}
 body.page-watch:has(#details[style*="display: block"]) #details #dtitle{display:block!important}
 body.page-watch:has(#details[style*="display: block"]) #details #dtags{display:flex!important}
+/* مسار التنقل فوق البوستر */
+body.page-watch #topCrumbs{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px!important;padding:0 4px!important;font-size:13px;color:#a3a8b3;line-height:1.6}
+body.page-watch #topCrumbs a{color:#a3a8b3!important;text-decoration:none}
+body.page-watch #topCrumbs span{color:#e6ebf3}
+/* مسار التنقل بقى فوق، فنخفي المكرر اللي جوّه بطاقة العمل */
+body.page-watch:has(#topCrumbs) #details #crumbs{display:none!important}
 </style>
+<script>
+/* رفع مسار التنقل (الرئيسية › القسم › الاسم) من بطاقة الـSEO المخفية لأعلى الصفحة فوق البوستر */
+(function(){
+  function lift(){
+    var d=document.getElementById("details"), s=document.getElementById("ssr-seo");
+    if(!d||!s) return;
+    if(document.getElementById("topCrumbs")) return;
+    var nav=s.querySelector("nav");
+    if(!nav) return;
+    nav.id="topCrumbs";
+    d.insertBefore(nav, d.firstChild);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", lift); else lift();
+})();
+</script>
 </head>
 <body class="page-watch">
 <noscript><p style="padding:20px;text-align:center">فعّل JavaScript لتصفّح الأفلام والمسلسلات.</p></noscript>
