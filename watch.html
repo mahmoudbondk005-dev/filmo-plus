@@ -962,7 +962,7 @@ function card(x) {
   return '<div class="card" data-id="' + id + '">' +
     '<a class="card-link" href="' + href + '" aria-label="' + safe(x.name) + '">' +
     '<div class="poster"><img src="' + poster + '" width="200" height="300" alt="' + safe(x.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER"><span class="poster-rating"><svg viewBox="0 0 24 24" width="12" height="12" class="st" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg> ' + safe(x.rating) + '</span><span class="poster-watermark">سيما سيما</span></div>' +
-    '<div class="body"><h3>' + safe(x.name) + '</h3><div class="meta">' + safe(x.type) + ' • ' + safe(x.year) + '</div></div></a>' +
+    '<div class="body"><h3>' + safe(x.name) + '</h3><div class="meta">' + safe(x.type) + (x.year ? ' • ' + safe(x.year) : '') + '</div></div></a>' +
     '<button type="button" class="fav-btn' + favClass + '" onclick="toggleFav(this.closest(\'.card\').dataset.id,event)" title="مفضلة" aria-label="مفضلة">' + heart + '</button>' +
     '</div>';
 }
